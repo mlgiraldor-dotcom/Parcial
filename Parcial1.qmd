@@ -65,13 +65,13 @@ options(
 
   /* más separados */
   background-position:
-    right 450px center,
+    right 390px center,
     right 30px center !important;
 
   /* azul mucho más grande */
   background-size:
     140px,
-    370px !important;
+    350px !important;
 
   padding: 70px 40px !important;
 }
