@@ -1,0 +1,4070 @@
+---
+title: "MODELOS CONTINUOS"
+subtitle: "PARCIAL 1"
+author: 
+  - name: Martha Liseth Giraldo Ruiz<br>Daniela Palma Bolaños<br>Yannys Margarita Velasco Alarcon
+    affiliation: "Universidad del Tolima"
+    affiliation-url: "https://www.ut.edu.co/"
+date: today
+lang: es
+title-block-banner: "#C9369D"
+
+server: shiny
+
+format:
+  html:
+    page-layout: full
+    fontsize: 15pt
+    toc: true
+    toc-location: right
+    number-sections: true
+    code-fold: true
+    code-summary: "Ver código"
+    theme: dark
+    highlight-style: monokai
+    html-math-method: katex
+    smooth-scroll: true
+    link-external-newwindow: true
+    code-overflow: scroll
+    favicon: favicon.ico
+    
+editor: visual
+
+knitr:
+  opts_chunk:
+    message: false
+    warning: false
+    fig.align: center
+    fig.width: 6
+    fig.height: 6
+    out.width: "70%"
+---
+
+```{r setup}
+options(
+  knitr.table.format = "html",
+  scipen = 999
+)
+```
+
+```{=html}
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Cherry+Cream+Soda&display=swap');
+
+.quarto-title-banner{
+  background-color:#C9369D !important;
+
+  background-image:
+    url("images/Logo_ut.png"),
+    url("images/Logo.jpg") !important;
+
+  background-repeat:
+    no-repeat,
+    no-repeat !important;
+
+  /* más separados */
+  background-position:
+    right 450px center,
+    right 30px center !important;
+
+  /* azul mucho más grande */
+  background-size:
+    140px,
+    370px !important;
+
+  padding: 70px 40px !important;
+}
+
+body{
+  background-color:#f7f6ed;
+  font-size:130%;
+  text-align:justify;
+  font-family:"Times New Roman", serif;
+}
+
+h1, h2, h3, h4{
+  font-family:"Cherry Cream Soda", cursive;
+  text-align:center;
+  color:#691638;
+}
+
+</style>
+```
+
+```{r}
+ipak <- function(pkg){
+
+  options(repos = c(CRAN="https://cloud.r-project.org"))
+
+  new.pkg <- pkg[!(pkg %in% rownames(installed.packages()))]
+
+  if(length(new.pkg)) install.packages(new.pkg, dependencies = TRUE)
+
+  invisible(lapply(pkg, function(p)
+    suppressPackageStartupMessages(library(p, character.only = TRUE))
+  ))
+}
+
+packages <- c(
+  "tidyverse",
+  "ggplot2",
+  "kableExtra",
+  "psych",
+  "readxl",
+  "plotly",
+  "htmlwidgets",
+  "shiny",
+  "gridExtra"
+)
+
+ipak(packages)
+```
+
+::: {.callout-note collapse="true" title="📌 Información importante"}
+En esta página podrá explorar diferentes distribuciones estadísticas mediante herramientas interactivas que permiten modificar los datos y parámetros de entrada. Esto facilita la visualización dinámica de los cambios generados, permitiendo analizar la variación de los resultados y su representación gráfica en tiempo real.
+:::
+
+# .Distribución Normal
+
+La distribución normal, también conocida como distribución gaussiana o campana de Gauss, es la distribución de probabilidad continua más importante en la estadística. Su importancia radica en que muchos fenómenos naturales, sociales y económicos siguen este patrón.
+
+La distribución normal es la distribución de probabilidad continua más usada en estadística y una herramienta fundamental para modelar una inmensa variedad de fenómenos en las ciencias, la ingeniería y la economía. Su popularidad se debe a una propiedad matemática conocida como el Teorema del Límite Central, que establece que la suma o el promedio de un gran número de variables aleatorias independientes (sin importar su distribución original) tiende a seguir una distribución normal.
+
+**Características Clave**
+
+La distribución normal es un tipo de distribución de probabilidad continua. Esto significa que la variable aleatoria puede tomar cualquier valor dentro de un rango determinado. Se representa por una curva simétrica en forma de campana, donde la mayor parte de los datos se agrupan alrededor del valor central.
+
+✔***Forma de Campana:*** La distribución es simétrica alrededor de su media, creando una curva con forma de campana. El punto más alto de la campana es la media.
+
+✔***Media, Mediana y Moda Coincidentes:*** En una distribución normal perfecta, estos tres valores son iguales y se encuentran en el centro de la curva.
+
+✔***Asintótica al Eje Horizontal:*** La curva se extiende indefinidamente en ambas direcciones, acercándose al eje x pero sin llegar a tocarlo.
+
+✔***Regla Empírica:*** Alrededor del 68% de los datos se encuentran dentro de una desviación estándar de la media **(μ±σ)**, el 95% dentro de dos desviaciones estándar **(μ±2σ)**, y el 99.7% dentro de tres desviaciones estándar **(μ±3σ)**.
+
+![](images/clipboard-3371670364.png){fig-align="center"}
+
+**Parámetros**
+
+La distribución normal está completamente definida por dos parámetros:
+
+✔***Media (μ):*** Indica la ubicación del centro de la curva y el valor más probable.
+
+✔***Varianza*** $σ^2$ o **Desviación Estándar (σ)**: Mide la dispersión o variabilidad de los datos. Una σ grande resulta en una curva más ancha y aplanada, mientras que una σ pequeña crea una curva más estrecha y alta.
+
+**Fórmulas**
+
+La fórmula principal de la distribución normal es la función de densidad de probabilidad (FDP). Esta función no calcula la probabilidad de un punto exacto, sino la densidad de probabilidad en ese punto.
+
+✔***Función de Densidad de Probabilidad (FDP):***
+
+$$f\left(x\right)=\frac{1}{\sigma \sqrt{2\pi }}e^{-\frac{1}{2}\left(\frac{x-\mu \:}{\sigma \:}\right)^2}$$
+
+Donde:
+
+-   x es el valor de la variable aleatoria.
+
+-   μ es la media.
+
+-   σ es la desviación estándar.
+
+-   e es el número de Euler (aproximadamente 2.71828).
+
+-   π es la constante pi (aproximadamente 3.14159).
+
+Para calcular probabilidades, se utiliza la distribución normal estándar, que tiene una media de 0 y una desviación estándar de 1. Cualquier variable normal puede estandarizarse usando la siguiente fórmula:
+
+✔***Fórmula de Estandarización (puntuación Z):***
+
+$$Z=\frac{\chi -\mu }{\sigma }$$
+
+La puntuación Z nos dice cuántas desviaciones estándar está un valor dado de la media. Luego, se usan tablas o software estadístico para encontrar las probabilidades correspondientes.
+
+```{r echo=FALSE}
+cat("\n═════════════════════════════════════════════════════════════════════\n\n")
+```
+
+```{r, echo=FALSE, results='asis'}
+cat("
+<h1 style='text-align:center;
+           font-family: Georgia, serif;
+           color:#2C3E50;
+           font-size:42px;
+           font-weight:bold;'>
+Ejercicios
+</h1>
+")
+```
+
+**EJERCICIO 6.7**
+
+Un investigador cientíﬁco informa que unos ratones vivirán un promedio de 40 meses cuando sus dietas se restringen drásticamente y después se enriquecen con vitaminas y proteínas. Suponiendo que la vidas de tales ratones se distribuyen normalmente con una desviación estándar de 6.3 meses, encuentre la probabilidad de que un ratón dado vivirá:
+
+A. más de 32 meses
+
+B. menos de 28 meses
+
+C. entre 37 y 49 meses
+
+```{r}
+media <- 40 
+desviacion_estandar <- 6.3 
+```
+
+***Solución a los incisos***
+
+::: panel-tabset
+## Inciso A
+
+¿Cuál es probabilidad de que un ratón dado vivirá más de 32 meses?
+
+```{r}
+prob_mas_de_32 <- 1 - pnorm(32, mean = media, sd = desviacion_estandar)
+cat("a)", round(prob_mas_de_32, 4), "\n")
+```
+
+La probabilidad de que un ratón viva más de 32 meses es de 0.8979.
+
+**Gráfica**
+
+```{r}
+library(ggplot2)
+library(plotly)
+
+media <- 40
+desviacion_estandar <- 6.3
+
+x <- seq(
+  media - 3 * desviacion_estandar,
+  media + 3 * desviacion_estandar,
+  length.out = 500
+)
+
+df <- data.frame(
+  x = x,
+  y = dnorm(x, mean = media, sd = desviacion_estandar)
+)
+
+grafica <- ggplot(df, aes(x = x, y = y)) +
+  geom_line(size = 1) +
+  geom_area(
+    data = subset(df, x >= 32),
+    fill = "pink",
+    alpha = 0.5
+  ) +
+  geom_vline(
+    xintercept = 32,
+    linetype = "dashed",
+    color = "black"
+  ) +
+  labs(
+    title = "Distribución Normal",
+    subtitle = "Probabilidad de vivir más de 32 meses",
+    x = "Vida en meses",
+    y = "Densidad"
+  ) +
+  theme_minimal()
+
+ggplotly(grafica)
+```
+
+La probabilidad de que un ratón viva más de 32 meses es de 89.79%.
+
+## Inciso B
+
+¿Cuál es la probabilidad de que un ratón viva menos de 28 meses?
+
+```{r}
+prob_menos_de_28 <- pnorm(28, mean = media, sd = desviacion_estandar)
+cat("b)", round(prob_menos_de_28, 4), "\n")
+```
+
+La probabilidad de que un ratón viva menos de 28 meses es de 0.0284.
+
+**Gráfica**
+
+```{r}
+library(ggplot2)
+library(plotly)
+
+media <- 40
+desviacion_estandar <- 6.3
+
+x <- seq(
+  media - 3 * desviacion_estandar,
+  media + 3 * desviacion_estandar,
+  length.out = 500
+)
+
+df <- data.frame(
+  x = x,
+  y = dnorm(x, mean = media, sd = desviacion_estandar)
+)
+
+grafica <- ggplot(df, aes(x = x, y = y)) +
+  geom_line(size = 1) +
+  geom_area(
+    data = subset(df, x <= 28),
+    fill = "pink",
+    alpha = 0.5
+  ) +
+  geom_vline(
+    xintercept = 28,
+    linetype = "dashed",
+    color = "black"
+  ) +
+  labs(
+    title = "Distribución Normal",
+    subtitle = "Probabilidad de vivir menos de 28 meses",
+    x = "Vida en meses",
+    y = "Densidad"
+  ) +
+  theme_minimal()
+
+ggplotly(grafica)
+```
+
+La probabilidad de que un ratón viva menos de 28 meses es de 2.84%.
+
+## Inciso C
+
+¿Cuál es la probabilidad de que un ratón viva entre 37 y 49 meses?
+
+```{r}
+prob_c_superior <- pnorm(49, mean = media, sd = desviacion_estandar)
+prob_c_inferior <- pnorm(37, mean = media, sd = desviacion_estandar)
+prob_c <- prob_c_superior - prob_c_inferior
+cat("c)", round(prob_c, 4), "\n")
+```
+
+La probabilidad de que un ratón viva entre 37 y 49 meses es de 0.6065
+
+**Gráfica**
+
+```{r}
+library(ggplot2)
+library(plotly)
+
+media <- 40
+desviacion_estandar <- 6.3
+
+x <- seq(
+  media - 3 * desviacion_estandar,
+  media + 3 * desviacion_estandar,
+  length.out = 500
+)
+
+df <- data.frame(
+  x = x,
+  y = dnorm(x, mean = media, sd = desviacion_estandar)
+)
+
+grafica <- ggplot(df, aes(x = x, y = y)) +
+  geom_line(size = 1) +
+  geom_area(
+    data = subset(df, x >= 37 & x <= 49),
+    fill = "pink",
+    alpha = 0.5
+  ) +
+  geom_vline(
+    xintercept = c(37, 49),
+    linetype = "dashed",
+    color = "black"
+  ) +
+  labs(
+    title = "Distribución Normal",
+    subtitle = "Probabilidad de vivir entre 37 y 49 meses",
+    x = "Vida en meses",
+    y = "Densidad"
+  ) +
+  theme_minimal()
+
+ggplotly(grafica)
+```
+
+La probabilidad de que un ratón viva entre 37 y 49 meses es de 60.65%.
+:::
+
+```{=html}
+<style>
+.titulo-personalizado {
+  text-align: center;
+  font-family: 'Brush Script MT', cursive;
+  font-size: 48px;
+  color: black;
+  text-shadow: 2px 2px 6px pink;
+  margin-top: 20px;
+}
+</style>
+```
+
+<h1 class="titulo-personalizado">
+
+Aplicación interactiva
+
+</h1>
+
+```{r}
+selectInput(
+  "tipo_prob",
+  "Seleccione el caso:",
+  choices = c(
+    "Más de un valor",
+    "Menos de un valor",
+    "Entre dos valores"
+  )
+)
+
+numericInput(
+  "media_normal",
+  "Media (μ):",
+  value = 40
+)
+
+numericInput(
+  "sd_normal",
+  "Desviación estándar (σ):",
+  value = 6.3,
+  min = 0.1
+)
+
+conditionalPanel(
+  condition = "input.tipo_prob == 'Más de un valor'",
+
+  numericInput(
+    "valor_mayor",
+    "Valor:",
+    value = 32
+  )
+)
+
+conditionalPanel(
+  condition = "input.tipo_prob == 'Menos de un valor'",
+
+  numericInput(
+    "valor_menor",
+    "Valor:",
+    value = 28
+  )
+)
+
+conditionalPanel(
+  condition = "input.tipo_prob == 'Entre dos valores'",
+
+  numericInput(
+    "limite_inf",
+    "Límite inferior:",
+    value = 37
+  ),
+
+  numericInput(
+    "limite_sup",
+    "Límite superior:",
+    value = 49
+  )
+)
+
+actionButton(
+  "graficar_normal",
+  "Generar gráfica"
+)
+
+plotOutput("grafica_normal")
+
+verbatimTextOutput("resultado_normal")
+```
+
+```{r}
+#| context: server
+
+library(ggplot2)
+
+observeEvent(input$graficar_normal, {
+
+  output$grafica_normal <- renderPlot({
+
+    media <- input$media_normal
+    sd <- input$sd_normal
+
+    x <- seq(
+      media - 4 * sd,
+      media + 4 * sd,
+      length.out = 1000
+    )
+
+    df <- data.frame(
+      x = x,
+      y = dnorm(x, mean = media, sd = sd)
+    )
+
+    # CASO 1
+    if(input$tipo_prob == "Más de un valor"){
+
+      valor <- input$valor_mayor
+
+      prob <- 1 - pnorm(
+        valor,
+        mean = media,
+        sd = sd
+      )
+
+      sombreado <- subset(df, x >= valor)
+
+      grafica <- ggplot(df, aes(x, y)) +
+
+        geom_line(linewidth = 1.2) +
+
+        geom_area(
+          data = sombreado,
+          fill = "pink",
+          alpha = 0.5
+        ) +
+
+        geom_vline(
+          xintercept = valor,
+          color = "black",
+          linetype = "dashed"
+        ) +
+
+        labs(
+          title = "Distribución Normal",
+          subtitle = paste(
+            "P(X >", valor, ") =",
+            round(prob, 4)
+          ),
+          x = "Meses de vida",
+          y = "Densidad"
+        ) +
+
+        theme_minimal()
+
+    }
+
+    # CASO 2
+    else if(input$tipo_prob == "Menos de un valor"){
+
+      valor <- input$valor_menor
+
+      prob <- pnorm(
+        valor,
+        mean = media,
+        sd = sd
+      )
+
+      sombreado <- subset(df, x <= valor)
+
+      grafica <- ggplot(df, aes(x, y)) +
+
+        geom_line(linewidth = 1.2) +
+
+        geom_area(
+          data = sombreado,
+          fill = "pink",
+          alpha = 0.5
+        ) +
+
+        geom_vline(
+          xintercept = valor,
+          color = "black",
+          linetype = "dashed"
+        ) +
+
+        labs(
+          title = "Distribución Normal",
+          subtitle = paste(
+            "P(X <", valor, ") =",
+            round(prob, 4)
+          ),
+          x = "Meses de vida",
+          y = "Densidad"
+        ) +
+
+        theme_minimal()
+
+    }
+
+    # CASO 3
+    else {
+
+      li <- input$limite_inf
+      ls <- input$limite_sup
+
+      prob <- pnorm(ls, media, sd) -
+        pnorm(li, media, sd)
+
+      sombreado <- subset(
+        df,
+        x >= li & x <= ls
+      )
+
+      grafica <- ggplot(df, aes(x, y)) +
+
+        geom_line(linewidth = 1.2) +
+
+        geom_area(
+          data = sombreado,
+          fill = "pink",
+          alpha = 0.5
+        ) +
+
+        geom_vline(
+          xintercept = c(li, ls),
+          color = "black",
+          linetype = "dashed"
+        ) +
+
+        labs(
+          title = "Distribución Normal",
+          subtitle = paste(
+            "P(",
+            li,
+            "< X <",
+            ls,
+            ") =",
+            round(prob, 4)
+          ),
+          x = "Meses de vida",
+          y = "Densidad"
+        ) +
+
+        theme_minimal()
+
+    }
+
+    grafica
+
+  })
+
+  output$resultado_normal <- renderText({
+
+    media <- input$media_normal
+    sd <- input$sd_normal
+
+    if(input$tipo_prob == "Más de un valor"){
+
+      valor <- input$valor_mayor
+
+      prob <- 1 - pnorm(
+        valor,
+        mean = media,
+        sd = sd
+      )
+
+      paste(
+        "La probabilidad de que un ratón viva más de",
+        valor,
+        "meses es:",
+        round(prob, 4)
+      )
+
+    }
+
+    else if(input$tipo_prob == "Menos de un valor"){
+
+      valor <- input$valor_menor
+
+      prob <- pnorm(
+        valor,
+        mean = media,
+        sd = sd
+      )
+
+      paste(
+        "La probabilidad de que un ratón viva menos de",
+        valor,
+        "meses es:",
+        round(prob, 4)
+      )
+
+    }
+
+    else {
+
+      li <- input$limite_inf
+      ls <- input$limite_sup
+
+      prob <- pnorm(ls, media, sd) -
+        pnorm(li, media, sd)
+
+      paste(
+        "La probabilidad de que un ratón viva entre",
+        li,
+        "y",
+        ls,
+        "meses es:",
+        round(prob, 4)
+      )
+
+    }
+
+  })
+
+})
+```
+
+```{r echo=FALSE}
+cat("\n---------------------------------------------------------------------\n\n")
+```
+
+**EJERCICIO 6.9**
+
+Una máquina expendedora de bebidas gaseosas se regula para que sirva un promedio de 200 mililitros por vaso. Si la cantidad de bebida se distribuye normalmente con una desviación estándar igual a 15 mililitros,
+
+A. ¿Qué fracción de los vasos contendrá más de 224 mililitros?
+
+B. ¿Cuál es la probabilidad de que un vaso contenga entre 191 y 209 mililitros?
+
+C. ¿Cuántos vasos probablemente se derramarán si se utilizan vasos de 230 mililitros para las siguientes 1000 bebidas?
+
+```{r}
+media <- 200
+desviacion_estandar <- 15
+```
+
+***Solución a los incisos***
+
+::: panel-tabset
+## Inciso A
+
+¿Qué fracción de los vasos contendrá más de 224 mililitros?
+
+```{r}
+prob_a <- 1 - pnorm(224, mean = media, sd = desviacion_estandar)
+cat("a)", round(prob_a, 4), "\n")
+```
+
+La probabilidad de que una fracción de vasos contenga más de 224 mililitros es 0.0548.
+
+**Gráfica**
+
+```{r}
+rango <- c(media - 3 * desviacion_estandar, media + 3 * desviacion_estandar)
+ggplot(data.frame(x = rango), aes(x = x)) +
+  stat_function(fun = dnorm, args = list(mean = media, sd = desviacion_estandar)) +
+  geom_area(stat = "function", fun = dnorm, args = list(mean = media, sd = desviacion_estandar),
+            fill = "green", xlim = c(224, max(rango)), alpha = 0.6) +
+  labs(    title = "Probabilidad de que un vaso contenga más de 224 ml",    x = "Cantidad de bebida (ml)",    y = "Densidad de probabilidad"  ) +
+  geom_vline(xintercept = 224, linetype = "dashed", color = "black") +  theme_minimal()
+```
+
+La probabilidad de que una fracción de vasos contenga más de 224 mililitros es 5.48%.
+
+## Inciso B
+
+¿Cuál es la probabilidad de que un vaso contenga entre 191 y 209 mililitros?
+
+```{r}
+media <- 200
+desviacion_estandar <- 15
+prob_b_superior <- pnorm(209, mean = media, sd = desviacion_estandar)
+prob_b_inferior <- pnorm(191, mean = media, sd = desviacion_estandar)
+prob_b <- prob_b_superior - prob_b_inferior
+cat("b)", round(prob_b, 4), "\n")
+```
+
+La probabilidad de que un vaso contenga entre 191 y 209 mililitros es de 0.4515.
+
+**Gráfica**
+
+```{r}
+rango <- c(media - 3 * desviacion_estandar, media + 3 * desviacion_estandar)
+ggplot(data.frame(x = rango), aes(x = x)) +
+  stat_function(fun = dnorm, args = list(mean = media, sd = desviacion_estandar)) +
+  geom_area(stat = "function", fun = dnorm, args = list(mean = media, sd = desviacion_estandar),
+            fill = "green", xlim = c(191, 209), alpha = 0.6) +
+  labs(    title = "Probabilidad de un vaso entre 191 ml y 209 ml",    x = "Cantidad de bebida (ml)",    y = "Densidad de probabilidad"  ) +
+  geom_vline(xintercept = 191, linetype = "dashed", color = "black") +
+  geom_vline(xintercept = 209, linetype = "dashed", color = "black") +
+  theme_minimal()
+```
+
+La probabilidad de que un vaso contenga entre 191 y 209 mililitros es de 45.15%.
+
+## Inciso C
+
+¿Cuántos vasos probablemente se derramarán si se utilizan vasos de 230 mililitros para las siguientes 1000 bebidas?
+
+```{r}
+media <- 200
+desviacion_estandar <- 15
+total_vasos <- 1000
+prob_derramarse <- 1 - pnorm(230, mean = media, sd = desviacion_estandar)
+vasos_derramados <- prob_derramarse * total_vasos
+cat("c)", round(vasos_derramados), "vasos\n")
+```
+
+Si se utilizan vasos de 230 mililitros para las siguientes 1000 bebidas probablemente se derramarán 23 vasos.
+
+**Gráfica**
+
+```{r}
+rango <- c(media - 3 * desviacion_estandar, media + 3 * desviacion_estandar)
+ggplot(data.frame(x = rango), aes(x = x)) +
+  stat_function(fun = dnorm, args = list(mean = media, sd = desviacion_estandar)) +
+  geom_area(stat = "function", fun = dnorm, args = list(mean = media, sd = desviacion_estandar),
+            fill = "green", xlim = c(230, max(rango)), alpha = 0.6) +
+  labs(    title = "Probabilidad de que un vaso se derrame",    x = "Cantidad de bebida (ml)",    y = "Densidad de probabilidad"  ) +
+  geom_vline(xintercept = 230, linetype = "dashed", color = "black") +
+  theme_minimal()
+```
+
+Si se utilizan vasos de 230 mililitros para las siguientes 1000 bebidas probablemente se derramarán 23 vasos.
+:::
+
+```{=html}
+<style>
+.titulo-personalizado {
+  text-align: center;
+  font-family: 'Brush Script MT', cursive;
+  font-size: 48px;
+  color: black;
+  text-shadow: 2px 2px 6px pink;
+  margin-top: 20px;
+}
+</style>
+```
+
+<h1 class="titulo-personalizado">
+
+Aplicación interactiva
+
+</h1>
+
+```{r}
+selectInput(
+  "tipo_prob_bebida",
+  "Seleccione el inciso:",
+  choices = c(
+    "Más de un valor",
+    "Entre dos valores",
+    "Derrames"
+  )
+)
+
+numericInput(
+  "media_bebida",
+  "Media:",
+  value = 200
+)
+
+numericInput(
+  "sd_bebida",
+  "Desviación estándar:",
+  value = 15
+)
+
+conditionalPanel(
+  condition = "input.tipo_prob_bebida == 'Más de un valor'",
+
+  numericInput(
+    "valor_mayor_bebida",
+    "Valor:",
+    value = 224
+  )
+)
+
+conditionalPanel(
+  condition = "input.tipo_prob_bebida == 'Entre dos valores'",
+
+  numericInput(
+    "limite_inf_bebida",
+    "Límite inferior:",
+    value = 191
+  ),
+
+  numericInput(
+    "limite_sup_bebida",
+    "Límite superior:",
+    value = 209
+  )
+)
+
+conditionalPanel(
+  condition = "input.tipo_prob_bebida == 'Derrames'",
+
+  numericInput(
+    "capacidad_bebida",
+    "Capacidad del vaso:",
+    value = 230
+  ),
+
+  numericInput(
+    "cantidad_bebidas",
+    "Número de bebidas:",
+    value = 1000
+  )
+)
+
+actionButton(
+  "graficar_bebida",
+  "Graficar"
+)
+```
+
+------------------------------------------------------------------------
+
+```{r}
+plotOutput("grafica_bebida")
+```
+
+------------------------------------------------------------------------
+
+```{r}
+verbatimTextOutput("respuesta_bebida")
+```
+
+------------------------------------------------------------------------
+
+```{r}
+#| context: server
+
+library(ggplot2)
+
+observeEvent(input$graficar_bebida, {
+
+  # ======================================
+  # GRÁFICA
+  # ======================================
+
+  output$grafica_bebida <- renderPlot({
+
+    media <- input$media_bebida
+    sd <- input$sd_bebida
+
+    x <- seq(
+      media - 4*sd,
+      media + 4*sd,
+      length.out = 1000
+    )
+
+    y <- dnorm(
+      x,
+      mean = media,
+      sd = sd
+    )
+
+    df <- data.frame(x, y)
+
+    # =========================
+    # MÁS DE UN VALOR
+    # =========================
+
+    if(input$tipo_prob_bebida ==
+       "Más de un valor"){
+
+      valor <- input$valor_mayor_bebida
+
+      prob <- 1 - pnorm(
+        valor,
+        mean = media,
+        sd = sd
+      )
+
+      ggplot(df, aes(x, y)) +
+
+        geom_line(
+          linewidth = 1.2
+        ) +
+
+        geom_area(
+          data = subset(df, x >= valor),
+          fill = "green",
+          alpha = 0.5
+        ) +
+
+        geom_vline(
+          xintercept = valor,
+          color = "black",
+          linetype = "dashed"
+        ) +
+
+        labs(
+          title = "Distribución Normal",
+          subtitle = paste(
+            "P(X >", valor, ") =",
+            round(prob, 4)
+          ),
+          x = "Mililitros",
+          y = "Densidad"
+        ) +
+
+        theme_minimal()
+
+    }
+
+    # =========================
+    # ENTRE DOS VALORES
+    # =========================
+
+    else if(input$tipo_prob_bebida ==
+            "Entre dos valores"){
+
+      li <- input$limite_inf_bebida
+      ls <- input$limite_sup_bebida
+
+      prob <- pnorm(
+        ls,
+        mean = media,
+        sd = sd
+      ) - pnorm(
+        li,
+        mean = media,
+        sd = sd
+      )
+
+      ggplot(df, aes(x, y)) +
+
+        geom_line(
+          linewidth = 1.2
+        ) +
+
+        geom_area(
+          data = subset(
+            df,
+            x >= li & x <= ls
+          ),
+          fill = "green",
+          alpha = 0.5
+        ) +
+
+        geom_vline(
+          xintercept = c(li, ls),
+          color = "black",
+          linetype = "dashed"
+        ) +
+
+        labs(
+          title = "Distribución Normal",
+          subtitle = paste(
+            "P(",
+            li,
+            "< X <",
+            ls,
+            ") =",
+            round(prob, 4)
+          ),
+          x = "Mililitros",
+          y = "Densidad"
+        ) +
+
+        theme_minimal()
+
+    }
+
+    # =========================
+    # DERRAMES
+    # =========================
+
+    else {
+
+      capacidad <- input$capacidad_bebida
+      cantidad <- input$cantidad_bebidas
+
+      prob <- 1 - pnorm(
+        capacidad,
+        mean = media,
+        sd = sd
+      )
+
+      derrames <- prob * cantidad
+
+      ggplot(df, aes(x, y)) +
+
+        geom_line(
+          linewidth = 1.2
+        ) +
+
+        geom_area(
+          data = subset(
+            df,
+            x >= capacidad
+          ),
+          fill = "green",
+          alpha = 0.5
+        ) +
+
+        geom_vline(
+          xintercept = capacidad,
+          color = "black",
+          linetype = "dashed"
+        ) +
+
+        labs(
+          title = "Distribución Normal",
+          subtitle = paste(
+            "Derrames esperados ≈",
+            round(derrames)
+          ),
+          x = "Mililitros",
+          y = "Densidad"
+        ) +
+
+        theme_minimal()
+
+    }
+
+  })
+
+  # ======================================
+  # RESPUESTA TEXTO
+  # ======================================
+
+  output$respuesta_bebida <- renderText({
+
+    media <- input$media_bebida
+    sd <- input$sd_bebida
+
+    # MÁS DE UN VALOR
+
+    if(input$tipo_prob_bebida ==
+       "Más de un valor"){
+
+      valor <- input$valor_mayor_bebida
+
+      prob <- 1 - pnorm(
+        valor,
+        mean = media,
+        sd = sd
+      )
+
+      paste(
+        "La probabilidad de que un vaso contenga más de",
+        valor,
+        "mililitros es:",
+        round(prob, 4)
+      )
+
+    }
+
+    # ENTRE DOS VALORES
+
+    else if(input$tipo_prob_bebida ==
+            "Entre dos valores"){
+
+      li <- input$limite_inf_bebida
+      ls <- input$limite_sup_bebida
+
+      prob <- pnorm(
+        ls,
+        mean = media,
+        sd = sd
+      ) - pnorm(
+        li,
+        mean = media,
+        sd = sd
+      )
+
+      paste(
+        "La probabilidad de que un vaso contenga entre",
+        li,
+        "y",
+        ls,
+        "mililitros es:",
+        round(prob, 4)
+      )
+
+    }
+
+    # DERRAMES
+
+    else {
+
+      capacidad <- input$capacidad_bebida
+      cantidad <- input$cantidad_bebidas
+
+      prob <- 1 - pnorm(
+        capacidad,
+        mean = media,
+        sd = sd
+      )
+
+      derrames <- prob * cantidad
+
+      paste(
+        "Probablemente se derramarán",
+        round(derrames),
+        "vasos de",
+        cantidad,
+        "bebidas."
+      )
+
+    }
+
+  })
+
+})
+```
+
+```{r echo=FALSE}
+cat("\n---------------------------------------------------------------------\n\n")
+```
+
+**EJERCICIO 6.11**
+
+Un abogado viaja todos los días de su casa en los suburbios a su oﬁcina en el centro de la ciudad. El tiempo promedio para un viaje sólo de ida es 24 minutos, con una desviación estándar de 3.8 minutos. Suponga que la distribución de los tiempos de viaje está distribuida normalmente.
+
+A. ¿Cuál es la probabilidad de que un viaje tome al menos 1/2 hora?
+
+B. Si la oﬁcina abre a las 9:00 A.M. y él sale diario de su casa a las 8:45 A.M., ¿qué porcentaje de las veces llegará tarde al trabajo?
+
+C. Si sale de su casa a las 8:35 A.M. y el café se sirve en la oﬁcina de 8:50 A.M. a 9:00 A.M., cuál es la probabilidad de que se pierda el café?
+
+D. Encuentre la longitud de tiempo por arriba de la cual encontramos e1 15% de los viajes más lentos.
+
+E. Encuentre la probabilidad de que 2 de los siguientes 3 viajes tomen al menos 1/2 hora.
+
+```{r}
+media <- 24
+desviacion <- 3.8
+```
+
+***Solución a los incisos***
+
+:::: panel-tabset
+## Inciso A
+
+¿Cuál es la probabilidad de que un viaje tome al menos 1/2 hora?
+
+```{r}
+media <- 24
+desviacion <- 3.8
+prob_a <- 1 - pnorm(30, mean = media, sd = desviacion)
+cat("a)", round(prob_a, 4), "\n")
+```
+
+La probabilidad de que un viaje tome al menos 1/2 hora es de 0.0572.
+
+**Gráfica**
+
+```{r}
+rango <- c(media - 3 * desviacion, media + 3 * desviacion)
+ggplot(data.frame(x = rango), aes(x = x)) +
+  stat_function(fun = dnorm, args = list(mean = media, sd = desviacion), n = 500) +
+  geom_area(stat = "function", fun = dnorm, args = list(mean = media, sd = desviacion), fill = "red", xlim = c(30, max(rango)), alpha = 0.6) +
+  labs(title = "Distribucion Normal", x = "Tiempo de viaje (minutos)", y = "Densidad de Probabilidad") +
+  geom_vline(xintercept = 30, linetype = "dashed", color = "black") +
+  theme_minimal()
+```
+
+La probabilidad de que un viaje tome al menos 1/2 hora es de 5.72%.
+
+## Inciso B
+
+Si la oﬁcina abre a las 9:00 A.M. y él sale diario de su casa a las 8:45 A.M., ¿qué porcentaje de las veces llegará tarde al trabajo?
+
+```{r}
+prob_b <- 1 - pnorm(15, mean = media, sd = desviacion)
+porcentaje_b <- prob_b * 100
+cat("b)", round(porcentaje_b, 2), "%\n")
+```
+
+Si la oﬁcina abre a las 9:00 A.M. y él sale diario de su casa a las 8:45 A.M. llegará tarde al trabajo en un 99.11 %.
+
+**Gráfica**
+
+```{r}
+rango <- c(media - 3 * desviacion, media + 3 * desviacion)
+ggplot(data.frame(x = rango), aes(x = x)) +
+  stat_function(fun = dnorm, args = list(mean = media, sd = desviacion), n = 500) +
+  geom_area(stat = "function", fun = dnorm, args = list(mean = media, sd = desviacion),fill = "red", xlim = c(15, max(rango)), alpha = 0.6) +
+  labs(title = "Distribucion Normal", x = "Tiempo de viaje (minutos)", y = "Densidad de Probabilidad") +
+  geom_vline(xintercept = 15, linetype = "dashed", color = "black") +  theme_minimal()
+```
+
+Si la oﬁcina abre a las 9:00 A.M. y él sale diario de su casa a las 8:45 A.M.llegará tarde al trabajo en un 99.11 %.
+
+## Inciso C
+
+Si sale de su casa a las 8:35 A.M. y el café se sirve en la oﬁcina de 8:50 A.M. a 9:00 A.M., cuál es la probabilidad de que se pierda el café?
+
+::: {.callout-note collapse="true"}
+## Comentario
+
+Este inciso es un problema de distribución binomial, no normal, ya que se trata de un número discreto de “éxitos” (viajes de más de 30 minutos) en un número fijo de intentos (3 viajes). Por lo tanto, la gráfica no es una curva de densidad normal, sino un gráfico de barras de la distribución binomial.
+:::
+
+```{r}
+prob_c_antes <- pnorm(15, mean = media, sd = desviacion)
+prob_c_despues <- 1 - pnorm(25, mean = media, sd = desviacion)
+prob_c <- prob_c_antes + prob_c_despues
+cat("c)", round(prob_c, 4), "\n")
+```
+
+La probabilidad de que se pierda el café es de 0.4051.
+
+**Gráfica**
+
+```{r}
+rango <- c(media - 3 * desviacion, media + 3 * desviacion)
+ggplot(data.frame(x = rango), aes(x = x)) +
+  stat_function(fun = dnorm, args = list(mean = media, sd = desviacion), n = 500) +
+  geom_area(stat = "function", fun = dnorm, args = list(mean = media, sd = desviacion), fill = "red", xlim = c(min(rango), 15), alpha = 0.6) +
+  geom_area(stat = "function", fun = dnorm, args = list(mean = media, sd = desviacion), fill = "red", xlim = c(25, max(rango)), alpha = 0.6) +
+  labs(title = "Distribucion Normal", subtitle = "Probabilidad de perder el café", x = "Tiempo de viaje (minutos)", y = "Densidad de Probabilidad") +
+  geom_vline(xintercept = 15, linetype = "dashed", color = "black") +
+  geom_vline(xintercept = 25, linetype = "dashed", color = "black") +
+  theme_minimal()
+```
+
+La probabilidad de que se pierda el café es de 40.51%.
+
+## Inciso D
+
+Encuentre la longitud de tiempo por arriba de la cual encontramos e1 15% de los viajes más lentos.
+
+```{r}
+valor_d <- qnorm(0.85, mean = media, sd = desviacion)
+cat("d)", round(valor_d, 2), "minutos\n")
+```
+
+La longitud de tiempo por arriba de la cual encontramos e1 15% de los viajes más lentos es 27.94 minutos.
+
+**Gráfica**
+
+```{r}
+media <- 24
+desviacion <- 3.8
+valor_cuantil <- qnorm(0.85, mean = media, sd = desviacion)
+rango <- c(media - 3 * desviacion, media + 3 * desviacion)
+library(ggplot2)
+ggplot(data.frame(x = rango), aes(x = x)) +
+  stat_function(fun = dnorm, args = list(mean = media, sd = desviacion), n = 500) +
+  geom_area(stat = "function", fun = dnorm, args = list(mean = media, sd = desviacion), fill = "red", xlim = c(valor_cuantil, max(rango)), alpha = 0.6) +
+  labs(    title = "Distribucion Normal", subtitle = "Viajes más lentos (15% superior)",    x = "Tiempo de viaje (minutos)",    y = "Densidad de Probabilidad"  ) +
+  geom_vline(xintercept = valor_cuantil, linetype = "dashed", color = "black") +
+  geom_text(aes(x = valor_cuantil, y = dnorm(valor_cuantil, mean = media, sd = desviacion), label = paste0(round(valor_cuantil, 2), " min")), vjust = -1, hjust = -0.1) +
+  theme_minimal()
+```
+
+La longitud de tiempo por arriba de la cual encontramos e1 15% de los viajes más lentos es 27.94 minutos.
+
+## Inciso E
+
+Encuentre la probabilidad de que 2 de los siguientes 3 viajes tomen al menos 1/2 hora.
+
+```{r}
+p_exito <- 1 - pnorm(30, mean = media, sd = desviacion)
+n_viajes <- 3
+x_exitos <- 2
+prob_e <- dbinom(x_exitos, size = n_viajes, prob = p_exito)
+cat("e)", round(prob_e, 4), "\n")
+```
+
+La probabilidad de que 2 de los siguientes 3 viajes tomen al menos 1/2 hora es 0.0092.
+
+**Gráfica**
+
+```{r}
+p_exito <- 1 - pnorm(30, mean = 24, sd = 3.8) 
+n_viajes <- 3 
+exitos_deseados <- 0:n_viajes
+probabilidades <- dbinom(exitos_deseados, size = n_viajes, prob = p_exito)
+df_binomial <- data.frame( num_exitos = factor(exitos_deseados),  prob = probabilidades)
+library(ggplot2)
+ggplot(df_binomial, aes(x = num_exitos, y = prob)) +
+  geom_bar(stat = "identity", fill = "red") +
+  geom_text(aes(label = round(prob, 4)), vjust = -0.5) +
+  labs(    title = "Distribución Binomial de viajes que tardan ≥ 30 minutos",   subtitle = "La probabilidad de tener exactamente 2 'éxitos' es del 0.94%", x = "Número de viajes de al menos 30 minutos",   y = "Probabilidad"  ) +
+  theme_minimal()
+```
+
+La probabilidad de que 2 de los siguientes 3 viajes tomen al menos 1/2 hora es 0.92%.
+::::
+
+```{=html}
+<style>
+.titulo-personalizado {
+  text-align: center;
+  font-family: 'Brush Script MT', cursive;
+  font-size: 48px;
+  color: black;
+  text-shadow: 2px 2px 6px pink;
+  margin-top: 20px;
+}
+</style>
+```
+
+<h1 class="titulo-personalizado">
+
+Aplicación interactiva
+
+</h1>
+
+```{r}
+selectInput(
+  "inciso",
+  "Seleccione el inciso:",
+  choices = c(
+    "Viaje mayor a un tiempo",
+    "Llegar tarde",
+    "Viajes más lentos",
+    "Probabilidad binomial"
+  )
+)
+
+numericInput(
+  "media",
+  "Media del tiempo de viaje:",
+  value = 24
+)
+
+numericInput(
+  "sd",
+  "Desviación estándar:",
+  value = 3.8
+)
+
+# =========================
+# VIAJE MAYOR A UN TIEMPO
+# =========================
+
+conditionalPanel(
+  condition = "input.inciso == 'Viaje mayor a un tiempo'",
+
+  numericInput(
+    "tiempo_a",
+    "Tiempo mínimo del viaje:",
+    value = 30
+  )
+)
+
+# =========================
+# LLEGAR TARDE
+# =========================
+
+conditionalPanel(
+  condition = "input.inciso == 'Llegar tarde'",
+
+  numericInput(
+    "hora_salida_b",
+    "Hora de salida:",
+    value = 8,
+    min = 0,
+    max = 23
+  ),
+
+  numericInput(
+    "minuto_salida_b",
+    "Minutos de salida:",
+    value = 45,
+    min = 0,
+    max = 59
+  ),
+
+  numericInput(
+    "hora_llegada_b",
+    "Hora de entrada:",
+    value = 9,
+    min = 0,
+    max = 23
+  ),
+
+  numericInput(
+    "minuto_llegada_b",
+    "Minutos de entrada:",
+    value = 0,
+    min = 0,
+    max = 59
+  )
+)
+
+
+# =========================
+# VIAJES MÁS LENTOS
+# =========================
+
+conditionalPanel(
+  condition = "input.inciso == 'Viajes más lentos'",
+
+  numericInput(
+    "porcentaje_d",
+    "Porcentaje de viajes más lentos:",
+    value = 15,
+    min = 1,
+    max = 99
+  )
+)
+
+# =========================
+# PROBABILIDAD BINOMIAL
+# =========================
+
+conditionalPanel(
+  condition = "input.inciso == 'Probabilidad binomial'",
+
+  numericInput(
+    "tiempo_e",
+    "Tiempo mínimo del viaje:",
+    value = 30
+  ),
+
+  numericInput(
+    "viajes_exitosos",
+    "Cantidad de viajes lentos:",
+    value = 2
+  ),
+
+  numericInput(
+    "total_viajes",
+    "Cantidad total de viajes:",
+    value = 3
+  )
+)
+
+actionButton(
+  "graficar",
+  "Graficar"
+)
+```
+
+------------------------------------------------------------------------
+
+```{r}
+plotOutput("grafica")
+```
+
+------------------------------------------------------------------------
+
+```{r}
+verbatimTextOutput("respuesta")
+```
+
+------------------------------------------------------------------------
+
+```{r}
+#| context: server
+
+library(ggplot2)
+
+observeEvent(input$graficar, {
+
+  output$grafica <- renderPlot({
+
+    media <- input$media
+    sd <- input$sd
+
+    x <- seq(
+      media - 4*sd,
+      media + 4*sd,
+      length.out = 1000
+    )
+
+    y <- dnorm(
+      x,
+      mean = media,
+      sd = sd
+    )
+
+    df <- data.frame(x, y)
+
+    # =========================
+    # VIAJE MAYOR A UN TIEMPO
+    # =========================
+
+    if(input$inciso ==
+       "Viaje mayor a un tiempo"){
+
+      tiempo <- input$tiempo_a
+
+      prob <- 1 - pnorm(
+        tiempo,
+        mean = media,
+        sd = sd
+      )
+
+      ggplot(df, aes(x, y)) +
+
+        geom_line(linewidth = 1.2) +
+
+        geom_area(
+          data = subset(df, x >= tiempo),
+          fill = "red",
+          alpha = 0.5
+        ) +
+
+        geom_vline(
+          xintercept = tiempo,
+          color = "black",
+          linetype = "dashed"
+        ) +
+
+        labs(
+          title = "Distribución Normal",
+          subtitle = paste(
+            "P(X >", tiempo, ") =",
+            round(prob,4)
+          ),
+          x = "Tiempo de viaje (minutos)",
+          y = "Densidad"
+        ) +
+
+        theme_minimal()
+
+    }
+
+    # =========================
+    # LLEGAR TARDE
+    # =========================
+
+    else if(input$inciso ==
+            "Llegar tarde"){
+
+      salida_total <-
+        input$hora_salida_b*60 +
+        input$minuto_salida_b
+
+      llegada_total <-
+        input$hora_llegada_b*60 +
+        input$minuto_llegada_b
+
+      tiempo_limite <-
+        llegada_total - salida_total
+
+      prob <- 1 - pnorm(
+        tiempo_limite,
+        mean = media,
+        sd = sd
+      )
+
+      ggplot(df, aes(x, y)) +
+
+        geom_line(linewidth = 1.2) +
+
+        geom_area(
+          data = subset(
+            df,
+            x >= tiempo_limite
+          ),
+          fill = "red",
+          alpha = 0.5
+        ) +
+
+        geom_vline(
+          xintercept = tiempo_limite,
+          color = "black",
+          linetype = "dashed"
+        ) +
+
+        labs(
+          title = "Distribución Normal",
+          subtitle = paste(
+            "Probabilidad de llegar tarde =",
+            round(prob,4)
+          ),
+          x = "Tiempo de viaje (minutos)",
+          y = "Densidad"
+        ) +
+
+        theme_minimal()
+
+    }
+
+
+    # =========================
+    # VIAJES MÁS LENTOS
+    # =========================
+
+    else if(input$inciso ==
+            "Viajes más lentos"){
+
+      porcentaje <-
+        input$porcentaje_d / 100
+
+      tiempo <- qnorm(
+        1 - porcentaje,
+        mean = media,
+        sd = sd
+      )
+
+      ggplot(df, aes(x, y)) +
+
+        geom_line(linewidth = 1.2) +
+
+        geom_area(
+          data = subset(df, x >= tiempo),
+          fill = "red",
+          alpha = 0.5
+        ) +
+
+        geom_vline(
+          xintercept = tiempo,
+          color = "black",
+          linetype = "dashed"
+        ) +
+
+        labs(
+          title = "Distribución Normal",
+          subtitle = paste(
+            "Tiempo crítico =",
+            round(tiempo,2)
+          ),
+          x = "Tiempo de viaje (minutos)",
+          y = "Densidad"
+        ) +
+
+        theme_minimal()
+
+    }
+
+    # =========================
+    # PROBABILIDAD BINOMIAL
+    # =========================
+
+    else if(input$inciso ==
+            "Probabilidad binomial"){
+
+      tiempo <- input$tiempo_e
+
+      exitos <- input$viajes_exitosos
+
+      total <- input$total_viajes
+
+      p <- 1 - pnorm(
+        tiempo,
+        mean = media,
+        sd = sd
+      )
+
+      prob <- dbinom(
+        exitos,
+        size = total,
+        prob = p
+      )
+
+      ggplot(df, aes(x, y)) +
+
+        geom_line(linewidth = 1.2) +
+
+        geom_area(
+          data = subset(
+            df,
+            x >= tiempo
+          ),
+          fill = "red",
+          alpha = 0.5
+        ) +
+
+        geom_vline(
+          xintercept = tiempo,
+          color = "black",
+          linetype = "dashed"
+        ) +
+
+        labs(
+          title = "Distribución Normal",
+          subtitle = paste(
+            "Probabilidad binomial =",
+            round(prob,4)
+          ),
+          x = "Tiempo de viaje (minutos)",
+          y = "Densidad"
+        ) +
+
+        theme_minimal()
+
+    }
+
+  })
+
+  output$respuesta <- renderText({
+
+    media <- input$media
+    sd <- input$sd
+
+    # =========================
+    # VIAJE MAYOR A UN TIEMPO
+    # =========================
+
+    if(input$inciso ==
+       "Viaje mayor a un tiempo"){
+
+      tiempo <- input$tiempo_a
+
+      prob <- 1 - pnorm(
+        tiempo,
+        mean = media,
+        sd = sd
+      )
+
+      paste(
+        "La probabilidad de que el viaje dure al menos",
+        tiempo,
+        "minutos es:",
+        round(prob*100,2),
+        "%"
+      )
+
+    }
+
+    # =========================
+    # LLEGAR TARDE
+    # =========================
+
+    else if(input$inciso ==
+            "Llegar tarde"){
+
+      salida_total <-
+        input$hora_salida_b*60 +
+        input$minuto_salida_b
+
+      llegada_total <-
+        input$hora_llegada_b*60 +
+        input$minuto_llegada_b
+
+      tiempo_limite <-
+        llegada_total - salida_total
+
+      prob <- 1 - pnorm(
+        tiempo_limite,
+        mean = media,
+        sd = sd
+      )
+
+      paste(
+        "La probabilidad de llegar tarde es:",
+        round(prob*100,2),
+        "%"
+      )
+
+    }
+
+
+    # =========================
+    # VIAJES MÁS LENTOS
+    # =========================
+
+    else if(input$inciso ==
+            "Viajes más lentos"){
+
+      porcentaje <-
+        input$porcentaje_d / 100
+
+      tiempo <- qnorm(
+        1 - porcentaje,
+        mean = media,
+        sd = sd
+      )
+
+      paste(
+        "El",
+        input$porcentaje_d,
+        "% de los viajes más lentos duran más de",
+        round(tiempo,2),
+        "minutos."
+      )
+
+    }
+
+    # =========================
+    # PROBABILIDAD BINOMIAL
+    # =========================
+
+    else {
+
+      tiempo <- input$tiempo_e
+
+      exitos <- input$viajes_exitosos
+
+      total <- input$total_viajes
+
+      p <- 1 - pnorm(
+        tiempo,
+        mean = media,
+        sd = sd
+      )
+
+      prob <- dbinom(
+        exitos,
+        size = total,
+        prob = p
+      )
+
+      paste(
+        "La probabilidad de que",
+        exitos,
+        "de",
+        total,
+        "viajes duren al menos",
+        tiempo,
+        "minutos es:",
+        round(prob*100,2),
+        "%"
+      )
+
+    }
+
+  })
+
+})
+```
+
+```{r echo=FALSE}
+cat("\n---------------------------------------------------------------------\n\n")
+```
+
+**EJERCICIO 6.13**
+
+La vida promedio de cierto tipo de motor pequeño es de 10 años con una desviación estándar de 2 años. El fabricante reemplaza gratis todos los motores que fallen dentro del periodo de garantía. Si él está dispuesto a reemplazar sólo 3% de los motores que fallan, ¿cuánto tiempo de garantía debería ofrecer? Suponga que la duración de un motor sigue una distribución normal.
+
+```{r}
+media <- 10       
+desviacion <- 2    
+probabilidad_fallo <- 0.03 
+```
+
+***Solución***
+
+```{r}
+tiempo_garantia <- qnorm(probabilidad_fallo, mean = media, sd = desviacion)
+cat("El fabricante debería ofrecer una garantía de:", round(tiempo_garantia, 2), "años\n")
+```
+
+**Gráfica**
+
+```{r}
+media <- 10
+desviacion <- 2
+tiempo_garantia <- qnorm(0.03, mean = media, sd = desviacion)
+rango <- c(media - 3 * desviacion, media + 3 * desviacion)
+ggplot(data.frame(x = rango), aes(x = x)) +
+   stat_function(fun = dnorm, args = list(mean = media, sd = desviacion), n = 500, color = "black") +  
+  geom_area(stat = "function", fun = dnorm, args = list(mean = media, sd = desviacion),  fill = "blue", xlim = c(min(rango), tiempo_garantia), alpha = 0.6) + 
+  labs(    title = "Período de Garantía de los Motores",    subtitle = "El 3% de los motores fallará antes del período de garantía",    x = "Vida útil del motor (años)",    y = "Densidad de Probabilidad"  ) +
+  theme_bw() +
+  geom_vline(xintercept = tiempo_garantia, linetype = "dashed", color = "black") +
+  geom_text(aes(x = tiempo_garantia, y = 0.01, label = paste0(round(tiempo_garantia, 2), " años")), 
+            hjust = 1.1, vjust = -1)
+```
+
+El fabricante debería ofrecer una garantía de 6.24 años.
+
+```{=html}
+<style>
+.titulo-personalizado {
+  text-align: center;
+  font-family: 'Brush Script MT', cursive;
+  font-size: 48px;
+  color: black;
+  text-shadow: 2px 2px 6px pink;
+  margin-top: 20px;
+}
+</style>
+```
+
+<h1 class="titulo-personalizado">
+
+Aplicación interactiva
+
+</h1>
+
+```{r}
+selectInput(
+  "tipo_garantia",
+  "Seleccione el análisis:",
+  choices = c(
+    "Tiempo de garantía",
+    "Probabilidad de reemplazo",
+    "Motores reemplazados"
+  )
+)
+
+numericInput(
+  "media_motor",
+  "Vida promedio del motor (años):",
+  value = 10
+)
+
+numericInput(
+  "sd_motor",
+  "Desviación estándar:",
+  value = 2
+)
+
+# =========================
+# TIEMPO DE GARANTÍA
+# =========================
+
+conditionalPanel(
+  condition = "input.tipo_garantia == 'Tiempo de garantía'",
+
+  numericInput(
+    "porcentaje_falla",
+    "Porcentaje máximo de fallas:",
+    value = 3,
+    min = 1,
+    max = 99
+  )
+)
+
+# =========================
+# PROBABILIDAD DE REEMPLAZO
+# =========================
+
+conditionalPanel(
+  condition = "input.tipo_garantia == 'Probabilidad de reemplazo'",
+
+  numericInput(
+    "tiempo_garantia",
+    "Tiempo de garantía:",
+    value = 6.24
+  )
+)
+
+# =========================
+# MOTORES REEMPLAZADOS
+# =========================
+
+conditionalPanel(
+  condition = "input.tipo_garantia == 'Motores reemplazados'",
+
+  numericInput(
+    "tiempo_garantia2",
+    "Tiempo de garantía:",
+    value = 6.24
+  ),
+
+  numericInput(
+    "cantidad_motores",
+    "Cantidad de motores vendidos:",
+    value = 1000
+  )
+)
+
+actionButton(
+  "graficar_motor",
+  "Graficar"
+)
+```
+
+------------------------------------------------------------------------
+
+```{r}
+plotOutput("grafica_motor")
+```
+
+------------------------------------------------------------------------
+
+```{r}
+verbatimTextOutput("respuesta_motor")
+```
+
+------------------------------------------------------------------------
+
+```{r}
+#| context: server
+
+library(ggplot2)
+
+observeEvent(input$graficar_motor, {
+
+  output$grafica_motor <- renderPlot({
+
+    media <- input$media_motor
+    sd <- input$sd_motor
+
+    x <- seq(
+      media - 4*sd,
+      media + 4*sd,
+      length.out = 1000
+    )
+
+    y <- dnorm(
+      x,
+      mean = media,
+      sd = sd
+    )
+
+    df <- data.frame(x, y)
+
+    # =========================
+    # TIEMPO DE GARANTÍA
+    # =========================
+
+    if(input$tipo_garantia ==
+       "Tiempo de garantía"){
+
+      porcentaje <-
+        input$porcentaje_falla / 100
+
+      garantia <- qnorm(
+        porcentaje,
+        mean = media,
+        sd = sd
+      )
+
+      ggplot(df, aes(x, y)) +
+
+        geom_line(linewidth = 1.2) +
+
+        geom_area(
+          data = subset(
+            df,
+            x <= garantia
+          ),
+          fill = "blue",
+          alpha = 0.5
+        ) +
+
+        geom_vline(
+          xintercept = garantia,
+          color = "black",
+          linetype = "dashed"
+        ) +
+
+        labs(
+          title = "Distribución Normal",
+          subtitle = paste(
+            "Garantía ≈",
+            round(garantia,2),
+            "años"
+          ),
+          x = "Vida útil del motor (años)",
+          y = "Densidad"
+        ) +
+
+        theme_minimal()
+
+    }
+
+    # =========================
+    # PROBABILIDAD DE REEMPLAZO
+    # =========================
+
+    else if(input$tipo_garantia ==
+            "Probabilidad de reemplazo"){
+
+      garantia <- input$tiempo_garantia
+
+      prob <- pnorm(
+        garantia,
+        mean = media,
+        sd = sd
+      )
+
+      ggplot(df, aes(x, y)) +
+
+        geom_line(linewidth = 1.2) +
+
+        geom_area(
+          data = subset(
+            df,
+            x <= garantia
+          ),
+          fill = "blue",
+          alpha = 0.5
+        ) +
+
+        geom_vline(
+          xintercept = garantia,
+          color = "black",
+          linetype = "dashed"
+        ) +
+
+        labs(
+          title = "Distribución Normal",
+          subtitle = paste(
+            "P(X <",
+            garantia,
+            ") =",
+            round(prob,4)
+          ),
+          x = "Vida útil del motor (años)",
+          y = "Densidad"
+        ) +
+
+        theme_minimal()
+
+    }
+
+    # =========================
+    # MOTORES REEMPLAZADOS
+    # =========================
+
+    else if(input$tipo_garantia ==
+            "Motores reemplazados"){
+
+      garantia <- input$tiempo_garantia2
+
+      cantidad <- input$cantidad_motores
+
+      prob <- pnorm(
+        garantia,
+        mean = media,
+        sd = sd
+      )
+
+      reemplazos <- prob * cantidad
+
+      ggplot(df, aes(x, y)) +
+
+        geom_line(linewidth = 1.2) +
+
+        geom_area(
+          data = subset(
+            df,
+            x <= garantia
+          ),
+          fill = "blue",
+          alpha = 0.5
+        ) +
+
+        geom_vline(
+          xintercept = garantia,
+          color = "black",
+          linetype = "dashed"
+        ) +
+
+        labs(
+          title = "Distribución Normal",
+          subtitle = paste(
+            "Motores reemplazados ≈",
+            round(reemplazos)
+          ),
+          x = "Vida útil del motor (años)",
+          y = "Densidad"
+        ) +
+
+        theme_minimal()
+
+    }
+
+  })
+
+  output$respuesta_motor <- renderText({
+
+    media <- input$media_motor
+    sd <- input$sd_motor
+
+    # =========================
+    # TIEMPO DE GARANTÍA
+    # =========================
+
+    if(input$tipo_garantia ==
+       "Tiempo de garantía"){
+
+      porcentaje <-
+        input$porcentaje_falla / 100
+
+      garantia <- qnorm(
+        porcentaje,
+        mean = media,
+        sd = sd
+      )
+
+      paste(
+        "Para reemplazar solamente el",
+        input$porcentaje_falla,
+        "% de los motores, la garantía debe ser aproximadamente de",
+        round(garantia,2),
+        "años."
+      )
+
+    }
+
+    # =========================
+    # PROBABILIDAD DE REEMPLAZO
+    # =========================
+
+    else if(input$tipo_garantia ==
+            "Probabilidad de reemplazo"){
+
+      garantia <- input$tiempo_garantia
+
+      prob <- pnorm(
+        garantia,
+        mean = media,
+        sd = sd
+      )
+
+      paste(
+        "La probabilidad de que un motor falle dentro de",
+        garantia,
+        "años es:",
+        round(prob*100,2),
+        "%"
+      )
+
+    }
+
+    # =========================
+    # MOTORES REEMPLAZADOS
+    # =========================
+
+    else {
+
+      garantia <- input$tiempo_garantia2
+
+      cantidad <- input$cantidad_motores
+
+      prob <- pnorm(
+        garantia,
+        mean = media,
+        sd = sd
+      )
+
+      reemplazos <- prob * cantidad
+
+      paste(
+        "De",
+        cantidad,
+        "motores vendidos, aproximadamente",
+        round(reemplazos),
+        "serán reemplazados."
+      )
+
+    }
+
+  })
+
+})
+```
+
+```{r echo=FALSE}
+cat("\n---------------------------------------------------------------------\n\n")
+```
+
+**EJERCICIO 6.15**
+
+Una compañía paga a sus empleados un salario promedio de \$15.90 por hora con una desviación estándar de \$1.50. Si los salarios se distribuyen aproximadamente de forma normal y se pagan al centavo más cercano,
+
+A. ¿Qué porcentaje de los trabajadores reciben salarios entre \$13.75 y \$16.22 inclusive por hora?
+
+B. ¿El 5% más alto de los salarios por hora de los empleados es mayor a qué cantidad?
+
+```{r}
+media <- 15.90
+desviacion <- 1.50
+limite_inferior <- 13.75 - 0.005
+limite_superior <- 16.22 + 0.005
+```
+
+***Solución a los incisos***
+
+::: panel-tabset
+## Inciso A
+
+¿Qué porcentaje de los trabajadores reciben salarios entre \$13.75 y \$16.22 inclusive por hora?
+
+```{r}
+prob_a_superior <- pnorm(limite_superior, mean = media, sd = desviacion)
+prob_a_inferior <- pnorm(limite_inferior, mean = media, sd = desviacion)
+prob_a <- prob_a_superior - prob_a_inferior
+porcentaje_a <- prob_a * 100
+cat("a)", round(porcentaje_a, 2), "%\n")
+```
+
+El porcentaje de trabajadores con salarios entre \$13.75 y \$16.22 es 51.04 %.
+
+**Gráfica**
+
+```{r}
+rango <- c(media - 3 * desviacion, media + 3 * desviacion)
+ggplot(data.frame(x = rango), aes(x = x)) +
+  stat_function(fun = dnorm, args = list(mean = media, sd = desviacion), n = 500) +
+  geom_area(stat = "function", fun = dnorm, args = list(mean = media, sd = desviacion), fill = "orange", xlim = c(limite_inferior, limite_superior), alpha = 0.6) +
+  labs(    title = "Porcentaje de salarios entre $13.75 y $16.22",  x = "Salario por hora ($)", y = "Densidad de probabilidad"  ) +
+  geom_vline(xintercept = c(limite_inferior, limite_superior), linetype = "dashed", color = "black") +
+  theme_minimal()
+```
+
+El porcentaje de trabajadores con salarios entre \$13.75 y \$16.22 es 51.04 %.
+
+## Inciso B
+
+¿El 5% más alto de los salarios por hora de los empleados es mayor a qué cantidad?
+
+```{r}
+media <- 15.90
+desviacion <- 1.50
+valor_b <- qnorm(0.95, mean = media, sd = desviacion)
+cat("b)", round(valor_b, 2), "$\n")
+```
+
+El 5% más alto de los salarios es mayor a \$18.37 por hora.
+
+**Gráfica**
+
+```{r}
+rango <- c(media - 3 * desviacion, media + 3 * desviacion)
+ggplot(data.frame(x = rango), aes(x = x)) +
+  stat_function(fun = dnorm, args = list(mean = media, sd = desviacion), n = 500) +
+  geom_area(stat = "function", fun = dnorm, args = list(mean = media, sd = desviacion), fill = "orange", xlim = c(valor_b, max(rango)), alpha = 0.6) +
+  labs(    title = "El 5% de salarios más altos",  x = "Salario por hora ($)", y = "Densidad de probabilidad" ) +
+  geom_vline(xintercept = valor_b, linetype = "dashed", color = "black") +
+  theme_minimal()
+```
+
+El 5 % más alto de los salarios gana más de: \$ 18.37 por hora.
+:::
+
+```{=html}
+<style>
+.titulo-personalizado {
+  text-align: center;
+  font-family: 'Brush Script MT', cursive;
+  font-size: 48px;
+  color: black;
+  text-shadow: 2px 2px 6px pink;
+  margin-top: 20px;
+}
+</style>
+```
+
+<h1 class="titulo-personalizado">
+
+Aplicación interactiva
+
+</h1>
+
+```{r}
+selectInput(
+  "tipo_salario",
+  "Seleccione el inciso:",
+  choices = c(
+    "Salarios entre dos valores",
+    "5% más alto"
+  )
+)
+
+numericInput(
+  "media_salario",
+  "Salario promedio ($):",
+  value = 15.90
+)
+
+numericInput(
+  "sd_salario",
+  "Desviación estándar:",
+  value = 1.50
+)
+
+conditionalPanel(
+  condition = "input.tipo_salario == 'Salarios entre dos valores'",
+
+  numericInput(
+    "limite_inf_salario",
+    "Límite inferior:",
+    value = 13.75
+  ),
+
+  numericInput(
+    "limite_sup_salario",
+    "Límite superior:",
+    value = 16.22
+  )
+)
+
+conditionalPanel(
+  condition = "input.tipo_salario == '5% más alto'",
+
+  numericInput(
+    "porcentaje_alto",
+    "Porcentaje superior:",
+    value = 5
+  )
+)
+
+actionButton(
+  "graficar_salario",
+  "Graficar"
+)
+```
+
+------------------------------------------------------------------------
+
+```{r}
+verbatimTextOutput("respuesta_salario")
+```
+
+------------------------------------------------------------------------
+
+```{r}
+plotOutput("grafica_salario")
+```
+
+------------------------------------------------------------------------
+
+```{r}
+#| context: server
+
+library(ggplot2)
+
+observeEvent(input$graficar_salario, {
+
+  output$grafica_salario <- renderPlot({
+
+    media <- input$media_salario
+    sd <- input$sd_salario
+
+    x <- seq(
+      media - 4*sd,
+      media + 4*sd,
+      length.out = 1000
+    )
+
+    y <- dnorm(x, mean = media, sd = sd)
+
+    df <- data.frame(x, y)
+
+    # =========================
+    # INCISO A
+    # =========================
+
+    if(input$tipo_salario ==
+       "Salarios entre dos valores"){
+
+      li <- input$limite_inf_salario
+      ls <- input$limite_sup_salario
+
+      # Corrección por continuidad
+      prob <- pnorm(
+        ls + 0.005,
+        mean = media,
+        sd = sd
+      ) -
+      pnorm(
+        li - 0.005,
+        mean = media,
+        sd = sd
+      )
+
+      ggplot(df, aes(x, y)) +
+
+        geom_line(linewidth = 1.2) +
+
+        geom_area(
+          data = subset(
+            df,
+            x >= (li - 0.005) &
+            x <= (ls + 0.005)
+          ),
+          fill = "orange",
+          alpha = 0.6
+        ) +
+
+        geom_vline(
+          xintercept = c(li, ls),
+          color = "black",
+          linetype = "dashed"
+        ) +
+
+        labs(
+          title = paste(
+            "Porcentaje de salarios entre $",
+            li,
+            " y $",
+            ls
+          ),
+          x = "Salario por hora ($)",
+          y = "Densidad de probabilidad"
+        ) +
+
+        theme_minimal()
+
+    }
+
+    # =========================
+    # INCISO B
+    # =========================
+
+    else {
+
+      porcentaje <- input$porcentaje_alto / 100
+
+      valor <- qnorm(
+        1 - porcentaje,
+        mean = media,
+        sd = sd
+      )
+
+      ggplot(df, aes(x, y)) +
+
+        geom_line(linewidth = 1.2) +
+
+        geom_area(
+          data = subset(df, x >= valor),
+          fill = "orange",
+          alpha = 0.6
+        ) +
+
+        geom_vline(
+          xintercept = valor,
+          color = "black",
+          linetype = "dashed"
+        ) +
+
+        labs(
+          title = paste(
+            "Salarios del",
+            input$porcentaje_alto,
+            "% más alto"
+          ),
+          x = "Salario por hora ($)",
+          y = "Densidad de probabilidad"
+        ) +
+
+        theme_minimal()
+
+    }
+
+  })
+
+  # =========================
+  # RESPUESTAS
+  # =========================
+
+  output$respuesta_salario <- renderText({
+
+    media <- input$media_salario
+    sd <- input$sd_salario
+
+    # INCISO A
+    if(input$tipo_salario ==
+       "Salarios entre dos valores"){
+
+      li <- input$limite_inf_salario
+      ls <- input$limite_sup_salario
+
+      prob <- pnorm(
+        ls + 0.005,
+        mean = media,
+        sd = sd
+      ) -
+      pnorm(
+        li - 0.005,
+        mean = media,
+        sd = sd
+      )
+
+      paste0(
+        "El porcentaje de trabajadores con salarios entre $",
+        li,
+        " y $",
+        ls,
+        " es de ",
+        round(prob * 100, 2),
+        "%."
+      )
+
+    }
+
+    # INCISO B
+    else {
+
+      porcentaje <- input$porcentaje_alto / 100
+
+      valor <- qnorm(
+        1 - porcentaje,
+        mean = media,
+        sd = sd
+      )
+
+      paste0(
+        "El ",
+        input$porcentaje_alto,
+        "% más alto de los salarios gana más de $",
+        round(valor, 2),
+        " por hora."
+      )
+
+    }
+
+  })
+
+})
+```
+
+```{r echo=FALSE}
+cat("\n═════════════════════════════════════════════════════════════════════\n\n")
+```
+
+# .Distribución Ji Cuadrado
+
+La distribución ji-cuadrado $x^2$ es una distribución de probabilidad continua definida solo para valores positivos, que surge de la suma de los cuadrados de variables normales estándar independientes, dependiendo de un parámetro llamado grados de libertad **(𝑘)**. Su media es **𝑘**, su varianza **2𝑘** y su forma varía según **𝑘**: es muy asimétrica para valores pequeños y se aproxima a una normal al crecer. Su función de densidad se expresa mediante la función gamma, y es fundamental en estadística porque se utiliza en pruebas de hipótesis (bondad de ajuste e independencia en tablas de contingencia), en la construcción de intervalos de confianza para varianzas y en la base de otras distribuciones como la t de Student y la F de Fisher. En términos intuitivos, mide la dispersión total al sumar cuadrados de desviaciones de normales, por lo que resulta clave para analizar varianzas y asociaciones entre variables.
+
+**Parámetros y Características**
+
+A diferencia de la distribución normal, la distribución ji cuadrado no está definida por una media y una desviación estándar, sino por un único parámetro:
+
+✔***Grados de libertad (v o df):*** Este parámetro determina la forma de la distribución. A medida que los grados de libertad aumentan, la forma de la distribución se vuelve más simétrica y se aproxima a una distribución normal.
+
+✔***Valores No Negativos:*** La variable ji cuadrado $x^2$ solo puede tomar valores positivos, ya que se calcula a partir de la suma de cuadrados. Por lo tanto, su curva comienza en cero y se extiende hacia la derecha.
+
+✔***Asimétrica a la Derecha:*** La distribución es asimétrica con una cola larga hacia la derecha.
+
+✔***Media y Varianza:*** La media es igual a los grados de libertad **(μ=v)**, y la varianza es el doble de los grados de libertad ($σ^2\:=2v$).
+
+✔***Dominio:*** 𝑋**≥0** (nunca toma valores negativos).
+
+**Función de densidad de probabilidad**
+
+$$f\left(x;\kappa \right)=\frac{1}{2^{k/2\:}\Gamma \:\:\left(\frac{\kappa \:\:}{2}\right)}x^{\frac{k}{2}-1 e^{-x/2}},\:x>\:0$$
+
+**Usos principales en la estadística**
+
+La $x^2$ es fundamental en **estadística inferencial**. Algunos de sus usos:
+
+**Pruebas de hipótesis:**
+
+✔\***Chi-cuadrado de bondad de ajuste:**\* verificar si los datos observados se ajustan a una distribución teórica.
+
+✔***Chi-cuadrado de independencia:*** evaluar si dos variables categóricas son independientes en una tabla de contingencia.
+
+***Intervalos de confianza:*** para la **varianza poblacional** de una normal, ya que está relacionada con la suma de cuadrados de normales.
+
+***Modelos más complejos:*** forma parte de la familia de distribuciones asociadas a la **F de Fisher** y la **t de Student**, que también dependen de $x^2$.
+
+**Familias de Curvas Chi Cuadrado**
+
+```{r}
+k_vals <- c(4, 5, 10)
+x <- seq(0, 40, length.out = 1000)
+df <- data.frame()
+for (k in k_vals) {  df <- rbind(df, data.frame(  x = x,    dens = dchisq(x, df = k),    k = factor(k)  ))}
+ggplot(df, aes(x = x, y = dens, color = k)) +
+  geom_line(size = 1.2) +
+  labs(    title = "Familia de curvas χ²",    subtitle = "Densidades para distintos grados de libertad",    x = "x",
+    y = "Densidad",    color = "Grados de libertad (k)"  ) +
+  theme_minimal(base_size = 14)
+```
+
+***EJERCICIO 8.39***
+
+Para una distribución chi cuadrada encuentre:
+
+-   $x^20.025$ cuando v = 15;
+
+-   $x^20.01$ cuando v = 7;
+
+-   $x^20.05$ cuando v = 24.
+
+***Solución a los incisos***
+
+```{r}
+a <- qchisq(0.025, df = 15, lower.tail = FALSE)
+b <- qchisq(0.01, df = 7, lower.tail = FALSE)
+c <- qchisq(0.05, df = 24, lower.tail = FALSE)
+a; b; c
+```
+
+::: panel-tabset
+## Gráfica inciso a
+
+```{r echo=FALSE}
+library(ggplot2)
+
+a <- qchisq(0.025, df = 15, lower.tail = FALSE)
+
+grafico_chi <- function(df, alpha, critico, titulo){
+
+  x <- seq(0, critico + df*2, 0.1)
+  dens <- dchisq(x, df)
+
+  data <- data.frame(x = x, y = dens)
+
+  ggplot(data, aes(x, y)) +
+    geom_line(color = "black", size = 1.2) +
+    geom_area(
+      data = subset(data, x >= critico),
+      aes(x, y),
+      fill = "#F0E622",
+      alpha = 0.5
+    ) +
+    geom_vline(
+      xintercept = critico,
+      linetype = "dashed",
+      color = "#F0E622",
+      size = 1
+    ) +
+    labs(
+      title = titulo,
+      subtitle = paste(
+        "df =", df,
+        ", α =", alpha,
+        ", crítico =", round(critico, 2)
+      ),
+      x = "x",
+      y = "Densidad"
+    ) +
+    theme_minimal(base_size = 14)
+}
+
+g1 <- grafico_chi(
+  df = 15,
+  alpha = 0.025,
+  critico = a,
+  titulo = "Distribución Chi-cuadrado (a)"
+)
+
+g1
+```
+
+## Gráfica inciso b
+
+```{r echo=FALSE}
+b <- qchisq(0.01, df = 7, lower.tail = FALSE)
+
+g2 <- grafico_chi(
+  df = 7,
+  alpha = 0.01,
+  critico = b,
+  titulo = "Distribución Chi-cuadrado (b)"
+)
+
+g2
+```
+
+## Gráfica inciso c
+
+```{r echo=FALSE}
+c <- qchisq(0.05, df = 24, lower.tail = FALSE)
+
+g3 <- grafico_chi(
+  df = 24,
+  alpha = 0.05,
+  critico = c,
+  titulo = "Distribución Chi-cuadrado (c)"
+)
+
+g3
+```
+:::
+
+```{r echo=FALSE}
+cat("\n---------------------------------------------------------------------\n\n")
+```
+
+**EJERCICIO 8.41**
+
+Para una distribución chi cuadrada encuentre tal que:
+
+-   $P\left(X=X^2>X_a^2\right)=\:0.99\:$ cuando v=4;
+
+-   $P\left(X=X^2>X_a^2\right)=\:0.025\:$ cuando v=19;
+
+-   $P\left(X=37.652\:<X^2<X_a^2\right)=\:0.045$ cuando v=25.
+
+```{r}
+a <- qchisq(0.99, df = 4, lower.tail = FALSE)
+b <- qchisq(0.025, df = 19, lower.tail = FALSE)
+p_base <- pchisq(37.652, df = 25)
+p_objetivo <- p_base + 0.045
+c <- qchisq(p_objetivo, df = 25)
+a; b; c
+```
+
+::: panel-tabset
+## Gráfica inciso a
+
+```{r echo=FALSE}
+library(ggplot2)
+
+plot_chisq <- function(df, region, alpha = 0.05, case = "a") {
+
+  x <- seq(0, qchisq(0.999, df), length.out = 1000)
+  y <- dchisq(x, df)
+
+  data <- data.frame(x = x, y = y)
+
+  if (case == "a" | case == "b") {
+
+    shade <- subset(data, x > region)
+
+  } else if (case == "c") {
+
+    shade <- subset(data, x > 37.652 & x < region)
+
+  }
+
+  ggplot(data, aes(x, y)) +
+    geom_line(color = "black", size = 1) +
+    geom_area(
+      data = shade,
+      aes(x, y),
+      fill = "#6CA17B",
+      alpha = 0.4
+    ) +
+    labs(
+      title = paste("Distribución Chi-cuadrado con v =", df),
+      subtitle = paste("Caso", case, "con región sombreada"),
+      x = "X²",
+      y = "Densidad"
+    ) +
+    theme_minimal()
+}
+
+chi_a <- qchisq(0.01, df = 4)
+
+plot_chisq(
+  df = 4,
+  region = chi_a,
+  case = "a"
+)
+```
+
+## Gráfica inciso b
+
+```{r echo=FALSE}
+chi_b <- qchisq(0.975, df = 19)
+
+plot_chisq(
+  df = 19,
+  region = chi_b,
+  case = "b"
+)
+```
+
+## Gráfica inciso c
+
+```{r echo=FALSE}
+p_left <- pchisq(37.652, df = 25)
+
+target_prob <- p_left + 0.045
+
+chi_c <- qchisq(target_prob, df = 25)
+
+plot_chisq(
+  df = 25,
+  region = chi_c,
+  case = "c"
+)
+```
+:::
+
+```{r echo=FALSE}
+cat("\n═════════════════════════════════════════════════════════════════════\n\n")
+```
+
+# .Distribucion T de Student
+
+La **distribución t de Student** es una distribución de probabilidad continua que surge al estimar la media de una población normalmente distribuida cuando el tamaño de la muestra es pequeño y la varianza poblacional es desconocida. Fue introducida en 1908 por William Sealy Gosset bajo el seudónimo de Student.
+
+Matemáticamente, si Z es una variable aleatoria con distribución normal estándar N(0,1) y V es una variable con distribución chi-cuadrado con v grados de libertad, independientes entre sí, entonces la variable sigue una distribución t de Student con v grados de libertad.
+
+$$T=\frac{Z}{\sqrt{V/\upsilon }}$$
+
+**Principales características**
+
+✔***Forma:*** es simétrica respecto al cero, similar a la normal estándar, pero con colas más pesadas (mayor probabilidad en los extremos).
+
+✔***Parámetro:*** depende de los grados de libertad (vv); a mayor vv, la distribución se aproxima a la normal estándar N(0,1).
+
+✔***Media:*** 0 (para v\>1v \> 1).
+
+✔***Varianza:*** $$\frac{\upsilon }{\upsilon -2}$$(Para υ \> 2)
+
+**Usos principales**
+
+✔Pruebas de hipótesis sobre medias (prueba t de Student).
+
+✔Construcción de intervalos de confianza para la medias.
+
+✔Modelar incertidumbre en muestras pequeñas.
+
+**Familia de Curvas para T de Student**
+
+```{r}
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+
+set.seed(123)
+dfs <- c(3, 5, 10)          # grados de libertad a mostrar
+x_range <- seq(-5, 5, by = 0.01)
+df_t <- expand_grid(x = x_range, df = dfs) |>
+  mutate(dens = dt(x, df))
+ggplot(df_t, aes(x = x, y = dens, color = factor(df), group = df)) +
+  geom_line(size = 1) +
+  labs(    title = "Familia de curvas t-Student",    subtitle = "Diferentes grados de libertad (df)",    x = "x",
+    y = "Densidad",    color = "df"  ) +
+  theme_minimal(base_size = 12)
+```
+
+**EJERCICIO 8.47**
+
+-   Encuentre P(T\<2.365) cuando v=7.
+
+-   Encuentre P(T\>1.318) cuando v=24.
+
+-   Encuentre P(−1.356\<T\<2.179) cuando v=12.
+
+-   Encuentre P(T\>−2.567) cuando v=17.
+
+***Solución***
+
+```{r}
+a <- pt(2.365, df = 7)
+b <- 1 - pt(1.318, df = 24)
+c <- pt(2.179, df = 12) - pt(-1.356, df = 12)
+d <- 1 - pt(-2.567, df = 17)
+results <- data.frame(
+  Inciso = c("a", "b", "c", "d"),
+  Resultado = c(a, b, c, d)
+)
+print(results)
+```
+
+::: panel-tabset
+## Gráfica inciso a
+
+```{r echo=FALSE}
+library(ggplot2)
+
+plot_t <- function(df, region = c("left", "right", "between"), 
+                   value1, value2 = NULL, title = "") {
+
+  x <- seq(-4, 4, length.out = 1000)
+  dens <- dt(x, df)
+
+  data <- data.frame(x = x, y = dens)
+
+  if(region == "left"){
+
+    data$shade <- ifelse(data$x <= value1, data$y, NA)
+
+  } else if(region == "right"){
+
+    data$shade <- ifelse(data$x >= value1, data$y, NA)
+
+  } else if(region == "between"){
+
+    data$shade <- ifelse(
+      data$x >= value1 & data$x <= value2,
+      data$y,
+      NA
+    )
+  }
+
+  ggplot(data, aes(x, y)) +
+    geom_line(color = "black", size = 1) +
+    geom_area(aes(y = shade), fill = "purple", alpha = 0.4) +
+    labs(
+      title = title,
+      subtitle = paste("Distribución t con v =", df),
+      x = "t",
+      y = "Densidad"
+    ) +
+    theme_minimal()
+}
+
+plot_t(
+  df = 7,
+  region = "left",
+  value1 = 2.365,
+  title = "a) P(T < 2.365), v = 7"
+)
+```
+
+## Gráfica inciso b
+
+```{r echo=FALSE}
+plot_t(
+  df = 24,
+  region = "right",
+  value1 = 1.318,
+  title = "b) P(T > 1.318), v = 24"
+)
+```
+
+## Gráfica inciso c
+
+```{r echo=FALSE}
+plot_t(
+  df = 12,
+  region = "between",
+  value1 = -1.356,
+  value2 = 2.179,
+  title = "c) P(-1.356 < T < 2.179), v = 12"
+)
+```
+
+## Gráfica inciso d
+
+```{r echo=FALSE}
+plot_t(
+  df = 17,
+  region = "right",
+  value1 = -2.567,
+  title = "d) P(T > -2.567), v = 17"
+)
+```
+:::
+
+```{r echo=FALSE}
+cat("\n---------------------------------------------------------------------\n\n")
+```
+
+**EJERCICIO 8.49**
+
+Dada una muestra aleatoria de tamaño 24 de una distribución normal, encuentre k tal que:
+
+-   P(−2.069\<T\<k)=0.965
+
+-   P(k\<T\<2.807)=0.095
+
+-   P(−k\<T\<k)=0.90
+
+***Solución***
+
+```{r}
+v <- 24 - 1
+p_left <- pt(-2.069, df = v)   # Probabilidad acumulada en -2.069
+target <- 0.965 + p_left       # Acumulada deseada
+k_a <- qt(target, df = v)
+k_a
+```
+
+```{r}
+p_2807 <- pt(2.807, df = v)
+p_k <- p_2807 - 0.095
+k_b <- qt(p_k, df = v)
+k_b
+```
+
+```{r}
+k_c <- qt(0.95, df = v)
+k_c
+```
+
+::: panel-tabset
+## Gráfica inciso a
+
+```{r echo=FALSE}
+library(ggplot2)
+
+v <- 24 - 1
+
+p_left <- pt(-2.069, df = v)
+target <- 0.965 + p_left
+k_a <- qt(target, df = v)
+
+x <- seq(-4, 4, length = 500)
+dens <- dt(x, df = v)
+
+df_plot <- data.frame(x, dens)
+
+shade_region <- function(a, b, df, title){
+
+  ggplot(df, aes(x, dens)) +
+    geom_line(color = "black") +
+    geom_area(
+      data = subset(df, x >= a & x <= b),
+      aes(x = x, y = dens),
+      fill = "#9EB81C",
+      alpha = 0.5
+    ) +
+    labs(
+      title = title,
+      x = "T",
+      y = "Densidad"
+    ) +
+    theme_minimal()
+}
+
+plot_a <- shade_region(
+  -2.069,
+  k_a,
+  df_plot,
+  "a) P(-2.069 < T < k) = 0.965"
+)
+
+plot_a
+```
+
+## Gráfica inciso b
+
+```{r echo=FALSE}
+p_2807 <- pt(2.807, df = v)
+
+p_k <- p_2807 - 0.095
+
+k_b <- qt(p_k, df = v)
+
+plot_b <- shade_region(
+  k_b,
+  2.807,
+  df_plot,
+  "b) P(k < T < 2.807) = 0.095"
+)
+
+plot_b
+```
+
+## Gráfica inciso c
+
+```{r echo=FALSE}
+k_c <- qt(0.95, df = v)
+
+plot_c <- shade_region(
+  -k_c,
+  k_c,
+  df_plot,
+  "c) P(-k < T < k) = 0.90"
+)
+
+plot_c
+```
+:::
+
+```{r echo=FALSE}
+cat("\n═════════════════════════════════════════════════════════════════════\n\n")
+```
+
+# .Distribución F de Fisher
+
+La **distribución F**, también conocida como **F de Fisher-Snedecor**, es una distribución de probabilidad **continua** que surge a partir de la razón entre dos variables aleatorias chi-cuadrado normalizadas por sus grados de libertad.
+
+**Definición formal**
+
+Si:
+
+-   $X∼X_{\upsilon 1}^2$ (una chi-cuadrado con υ1 grados de libertad),
+
+-   $Y∼X_{\upsilon 2}^2$ (otra chi-cuadrado con υ2 grados de libertad), y X y Y son independientes,
+
+entonces la variable:
+
+$$F=\frac{\left(X/\upsilon 1\right)}{\left(Y/\upsilon 2\right)}$$
+
+sigue una **distribución F** con (υ1,υ2) grados de libertad.
+
+**Propiedades principales**
+
+✔***Soporte:*** F\>0, es decir, solo toma valores positivos.
+
+✔***Asimétrica:*** la curva de densidad es sesgada a la derecha, especialmente para pocos grados de libertad.
+
+✔***Esperanza matemática:*** $E\left(F\right)=\:\frac{\upsilon 2}{\upsilon 2-2}$ , Para υ2 \> 2
+
+✔***Varianza*** $Var\left(F\right)=\:\frac{2\upsilon _2^2\left(\upsilon 1+\upsilon 2-2\right)}{\upsilon 1\left(\upsilon 2-2\right)^2\left(\upsilon 2-4\right)}$ , Para υ2 \> 4
+
+✔Cuando los grados de libertad son grandes, la distribución F tiende a concentrarse cerca de 1.
+
+**Usos más comunes**
+
+✔***Análisis de Varianza (ANOVA):*** se utiliza para contrastar si varias medias poblacionales son iguales.
+
+✔***Pruebas de hipótesis sobre varianzas:*** por ejemplo, para comparar si dos poblaciones tienen varianzas iguales.
+
+✔***Regresión lineal:*** la prueba F sirve para evaluar la significancia global del modelo.
+
+**Familia de Curvas F de Fisher**
+
+```{r}
+x <- seq(0, 5, length.out = 500)
+df_combinations <- list(
+  c(1, 5),
+  c(2, 10),
+  c(5, 10),
+  c(10, 20)
+)
+df <- data.frame()
+for (df_pair in df_combinations) {
+  v1 <- df_pair[1]
+  v2 <- df_pair[2]
+  dens <- df(x, df1 = v1, df2 = v2) # función de densidad de la distribución F
+  df <- rbind(df, data.frame(x = x, y = dens,
+                             label = paste0("v1=", v1, ", v2=", v2)))
+}
+ggplot(df, aes(x = x, y = y, color = label)) +
+  geom_line(size = 1) +
+  labs(title = "Familia de curvas de la distribución F",       x = "x",       y = "Densidad",
+       color = "Grados de libertad") +
+  theme_minimal(base_size = 14)
+```
+
+**EJERCICIO 8.53**
+
+Para una distribución F encuentre:
+
+-   $f\:0.05​\:$con$\:\upsilon 1​=7\:$y$\:\upsilon 2​\:=15$
+
+-   $f\:0.05​\:$con$\:\upsilon 1​=15\:$y$\:\upsilon 2​\:=7$
+
+-   $f\:0.01​\:$con$\:\upsilon 1​=24\:$y$\:\upsilon 2​\:=19$
+
+-   $f\:0.95​\:$con$\:\upsilon 1​=19\:$y$\:\upsilon 2​\:=24$
+
+-   $f\:0.99​\:$con$\:\upsilon 1​=28\:$y$\:\upsilon 2​\:=12$
+
+```{r}
+f_a <- qf(0.05, df1 = 7, df2 = 15)
+f_b <- qf(0.05, df1 = 15, df2 = 7)
+f_c <- qf(0.01, df1 = 24, df2 = 19)
+f_d <- qf(0.95, df1 = 19, df2 = 24)
+f_e <- qf(0.99, df1 = 28, df2 = 12)
+resultados <- data.frame(
+  Inciso = c("a", "b", "c", "d", "e"),
+  Valor_F = c(f_a, f_b, f_c, f_d, f_e)
+)
+print(resultados)
+```
+
+**Gráfica**
+
+```{r}
+x <- seq(0, 5, length.out = 500)
+df_combinations <- list(
+  c(1, 5),
+  c(2, 10),
+  c(5, 10),
+  c(10, 20)
+)
+df_plot <- data.frame()
+for (df_pair in df_combinations) {
+  v1 <- df_pair[1]
+  v2 <- df_pair[2]
+  dens <- df(x, df1 = v1, df2 = v2)
+  df_plot <- rbind(df_plot, data.frame(x = x, y = dens, label = paste0("v1=", v1, ", v2=", v2)))
+}
+ggplot(df_plot, aes(x = x, y = y, color = label)) +
+  geom_line(size = 1) +
+  labs(title = "Familia de curvas de la distribución F", x = "x", y = "Densidad", color = "Grados de libertad") +
+  theme_minimal(base_size = 14)
+```
+
+```{=html}
+<style>
+.titulo-personalizado {
+  text-align: center;
+  font-family: 'Brush Script MT', cursive;
+  font-size: 48px;
+  color: black;
+  text-shadow: 2px 2px 6px pink;
+  margin-top: 20px;
+}
+</style>
+```
+
+<h1 class="titulo-personalizado">
+
+Aplicación interactiva
+
+</h1>
+
+**Distribución T de Student**
+
+```{r}
+library(shiny)
+
+sliderInput(
+  "gl_t",
+  "Grados de libertad:",
+  min = 1,
+  max = 50,
+  value = 7,
+  step = 1
+)
+
+numericInput(
+  "valor_t",
+  "Valor t:",
+  value = 2.365
+)
+
+actionButton(
+  "graficar_t",
+  "Graficar"
+)
+
+plotOutput(
+  "grafica_t",
+  height = "650px"
+)
+```
+
+```{r}
+#| context: server
+
+library(ggplot2)
+
+observeEvent(input$graficar_t, {
+
+  output$grafica_t <- renderPlot({
+
+    x <- seq(-4, 4, length.out = 1000)
+
+    y <- dt(
+      x,
+      df = input$gl_t
+    )
+
+    datos <- data.frame(x, y)
+
+    ggplot(datos, aes(x, y)) +
+
+      geom_line(
+        linewidth = 1.2,
+        color = "black"
+      ) +
+
+      geom_area(
+        data = subset(datos, x <= input$valor_t),
+        fill = "#B56BE3",
+        alpha = 0.6
+      ) +
+
+      geom_vline(
+        xintercept = input$valor_t,
+        color = "#7A1FA2",
+        linetype = "dashed"
+      ) +
+
+      labs(
+        title = paste0(
+          "P(T < ",
+          input$valor_t,
+          "), v = ",
+          input$gl_t
+        ),
+        x = "t",
+        y = "Densidad"
+      ) +
+
+      theme_minimal(base_size = 16)
+
+  })
+
+})
+```
+
+**Distribución Chi- cuadrado**
+
+```{r}
+library(shiny)
+
+sliderInput(
+  "gl_chi",
+  "Grados de libertad:",
+  min = 1,
+  max = 50,
+  value = 24,
+  step = 1
+)
+
+numericInput(
+  "alpha_chi",
+  "Nivel de significancia:",
+  value = 0.05,
+  min = 0.001,
+  max = 0.2,
+  step = 0.001
+)
+
+actionButton(
+  "graficar_chi",
+  "Graficar"
+)
+
+plotOutput(
+  "grafica_chi",
+  height = "650px"
+)
+```
+
+```{r}
+#| context: server
+
+library(ggplot2)
+
+observeEvent(input$graficar_chi, {
+
+  output$grafica_chi <- renderPlot({
+
+    critico <- qchisq(
+      1 - input$alpha_chi,
+      df = input$gl_chi
+    )
+
+    x <- seq(0, critico + 40, length.out = 1000)
+
+    y <- dchisq(
+      x,
+      df = input$gl_chi
+    )
+
+    datos <- data.frame(x, y)
+
+    ggplot(datos, aes(x, y)) +
+
+      geom_line(
+        linewidth = 1.2,
+        color = "black"
+      ) +
+
+      geom_area(
+        data = subset(datos, x >= critico),
+        fill = "yellow",
+        alpha = 0.5
+      ) +
+
+      geom_vline(
+        xintercept = critico,
+        color = "goldenrod",
+        linetype = "dashed"
+      ) +
+
+      labs(
+        title = "Distribución Chi-cuadrado",
+        subtitle = paste(
+          "df =",
+          input$gl_chi,
+          ", α =",
+          input$alpha_chi
+        ),
+        x = "x",
+        y = "Densidad"
+      ) +
+
+      theme_minimal(base_size = 16)
+
+  })
+
+})
+```
+
+**Distribución F de Fisher**
+
+```{r}
+library(shiny)
+
+sliderInput(
+  "gl1",
+  "GL numerador:",
+  min = 1,
+  max = 50,
+  value = 5,
+  step = 1
+)
+
+sliderInput(
+  "gl2",
+  "GL denominador:",
+  min = 1,
+  max = 50,
+  value = 10,
+  step = 1
+)
+
+numericInput(
+  "alpha_f",
+  "Nivel de significancia:",
+  value = 0.05,
+  min = 0.001,
+  max = 0.2,
+  step = 0.001
+)
+
+actionButton(
+  "graficar_f",
+  "Graficar"
+)
+
+plotOutput(
+  "grafica_f",
+  height = "650px"
+)
+```
+
+```{r}
+#| context: server
+
+library(ggplot2)
+
+observeEvent(input$graficar_f, {
+
+  output$grafica_f <- renderPlot({
+
+    critico <- qf(
+      1 - input$alpha_f,
+      df1 = input$gl1,
+      df2 = input$gl2
+    )
+
+    x <- seq(0, critico + 5, length.out = 1000)
+
+    y <- df(
+      x,
+      df1 = input$gl1,
+      df2 = input$gl2
+    )
+
+    datos <- data.frame(x, y)
+
+    ggplot(datos, aes(x, y)) +
+
+      geom_line(
+        linewidth = 1.2,
+        color = "black"
+      ) +
+
+      geom_area(
+        data = subset(datos, x >= critico),
+        fill = "orange",
+        alpha = 0.5
+      ) +
+
+      geom_vline(
+        xintercept = critico,
+        color = "red",
+        linetype = "dashed"
+      ) +
+
+      labs(
+        title = "Distribución F de Fisher",
+        subtitle = paste(
+          "GL1 =",
+          input$gl1,
+          ", GL2 =",
+          input$gl2
+        ),
+        x = "F",
+        y = "Densidad"
+      ) +
+
+      theme_minimal(base_size = 16)
+
+  })
+
+})
+```
+
+```{r echo=FALSE}
+cat("\n═════════════════════════════════════════════════════════════════════\n\n")
+```
+
+# .Teorema del límite central
+
+El **Teorema del Límite Central** (TLC) es uno de los conceptos más importantes en estadística. En términos simples, establece que la **distribución de la media de una muestra** se aproxima a una **distribución normal** a medida que el tamaño de la muestra aumenta, sin importar la forma de la distribución original de la población.
+
+**Concepto y Analogía**
+
+Imagina que tienes una población con una distribución extraña, por ejemplo, muy sesgada. Si tomas una sola muestra grande de esa población y calculas su media, esa media se comportará de manera predecible. Si repites este proceso muchas veces, las medias de todas esas muestras formarán un histograma que se parecerá cada vez más a una curva de campana (la distribución normal).
+
+Una analogía popular es la de los dados. La distribución de probabilidad de un solo dado es uniforme (cada número tiene la misma probabilidad). Sin embargo, si lanzas muchos dados y sumas sus resultados, la distribución de esas sumas se aproximará a una campana, con los resultados centrales (la media) siendo mucho más probables que los extremos.
+
+**Puntos Clave del Teorema**
+
+✔***Forma de la Distribución de Muestreo:*** La distribución de las medias de la muestra se vuelve normal, sin importar si la población original era normal, sesgada, uniforme o de cualquier otra forma.
+
+✔***Tamaño de la Muestra (n):*** La aproximación a la normalidad es más precisa a medida que el tamaño de la muestra (n) aumenta. Generalmente, una muestra de n≥30 es considerada suficiente para que la aproximación sea válida.
+
+✔***Relación con la Media de la Población:*** La media de la distribución de muestreo de las medias $(μ_{x̄})$ es igual a la media de la población $(μ)$. $$μ_{x̄}\:=μ$$
+
+✔***Relación con la Desviación Estándar de la Población:*** La desviación estándar de la distribución de muestreo de las medias, llamada **error estándar** $(\sigma _{x̄}\:)$, es igual a la desviación estándar de la población (σ) dividida por la raíz cuadrada del tamaño de la muestra (n).
+
+$$\sigma _{x̄}\:=\frac{\sigma }{\sqrt{n}}$$
+
+Esto significa que, a medida que el tamaño de la muestra aumenta, el error estándar disminuye, y las medias de las muestras se agrupan más estrechamente alrededor de la media de la población.
+
+**Importancia**
+
+El Teorema del Límite Central es fundamental porque permite utilizar la **distribución normal** (que es fácil de trabajar) para hacer inferencias sobre la media de la población, incluso cuando no se conoce la distribución de la población original. Esto es la base para muchas pruebas estadísticas, como los intervalos de confianza y las pruebas de hipótesis.
+
+**Simulación para la distribución binomial**
+
+✔***Distribución binomial original***
+
+```{r}
+k <- 10      # Número de ensayos de la binomial
+p <- 0.35    # Probabilidad de éxito
+poblacion <- data.frame(x = 0:k,probabilidad = dbinom(0:k, size = k, prob = p))
+ggplot(poblacion, aes(x = x, y = probabilidad)) +
+  geom_bar(stat = "identity", fill = "#962F5C", alpha = 0.8) +
+  labs( title = "Distribución Binomial Original",   x = "Número de Éxitos",    y = "Probabilidad" ) +
+  theme_minimal()
+```
+
+✔***Distribución de las medias muestrales***
+
+```{r}
+set.seed(123)
+k <- 10      # Número de ensayos de la binomial
+p <- 0.35    # Probabilidad de éxito
+n <- 30      # Tamaño de la muestra
+R <- 10000   # Número de repeticiones
+medias_muestrales <- replicate(R, {
+  muestra <- rbinom(n, size = k, prob = p)
+  mean(muestra)
+})
+df_medias <- data.frame(media = medias_muestrales)
+ggplot(df_medias, aes(x = media)) +
+  geom_histogram(aes(y = after_stat(density)), bins = 30, fill = "#962F5C", color = "white", alpha = 0.8) +
+  stat_function(fun = dnorm, args = list(mean = mean(df_medias$media), sd = sd(df_medias$media)), color = "black", size = 1.5, linetype = "dashed") +
+  labs(  title = "Distribución de las Medias Muestrales",  x = "Media de la Muestra",  y = "Densidad") +
+  theme_minimal()
+```
+
+**Simulación para la distribución de Poisson**
+
+✔***Distribución de Poisson original***
+
+```{r}
+set.seed(123)
+lambda <- 3.5
+original_dist <- data.frame(  x = 0:15,  probability = dpois(0:15, lambda = lambda))
+ggplot(original_dist, aes(x = x, y = probability)) +
+  geom_bar(stat = "identity", fill = "#1CB8A3", width = 0.5) +
+  labs(   title = "Distribucion de Poisson origianal", x = "Number of Events",  y = "Probability") +
+  theme_minimal()
+```
+
+✔***Distribución de las medias muestrales***
+
+```{r}
+n <- 30 
+R <- 10000 
+sample_means <- replicate(R, {
+  sample_data <- rpois(n, lambda = lambda)
+  mean(sample_data)
+})
+df_sample_means <- data.frame(mean = sample_means)
+ggplot(df_sample_means, aes(x = mean)) +
+  geom_histogram(aes(y = after_stat(density)), bins = 30, fill = "#1CB8A3", color = "white", alpha = 0.8) +
+  stat_function(fun = dnorm, args = list(mean = mean(df_sample_means$mean), sd = sd(df_sample_means$mean)), color = "black", size = 1.2, linetype = "dashed") +
+  labs(  title = "Distribución de las Medias Muestrales",  x = "Sample Mean", y = "Density" ) +
+  theme_minimal()
+```
+
+**Simulación para la distribución Hipergeométrica**
+
+✔***Distribución Hipergeométrica original***
+
+```{r}
+N <- 1000  # Tamaño de la población
+K <- 350   # Número de éxitos en la población
+n <- 30    # Tamaño de la muestra
+original_dist <- data.frame( exitos = 0:n, probabilidad = dhyper(x = 0:n, m = K, n = N - K, k = n)
+)
+ggplot(original_dist, aes(x = exitos, y = probabilidad)) +
+  geom_bar(stat = "identity", fill = "#B8551C", width = 0.5) +
+  labs(    title = "Distribución Hipergeométrica Original",   x = "Número de Éxitos en la Muestra",    y = "Probabilidad"  ) +
+  theme_minimal()
+```
+
+✔***Distribución de las medias muestrales***
+
+```{r}
+set.seed(123)
+n <- 30      # Tamaño de la muestra
+R <- 10000   # Número de repeticiones
+medias_muestrales <- replicate(R, {
+  exitos_muestra <- rhyper(nn = 1, m = K, n = N - K, k = n)
+  exitos_muestra / n
+})
+df_medias <- data.frame(media = medias_muestrales)
+ggplot(df_medias, aes(x = media)) +
+  geom_histogram(aes(y = after_stat(density)), bins = 30, fill = "#B8551C", color = "white", alpha = 0.8) +
+  stat_function(fun = dnorm, args = list(mean = mean(df_medias$media), sd = sd(df_medias$media)), color = "black", size = 1.2, linetype = "dashed") +
+  labs(  title = "Distribución de las Medias Muestrales",   x = "Media de la Muestra",  y = "Densidad"  ) +
+  theme_minimal()
+```
+
+```{=html}
+<style>
+.titulo-personalizado {
+  text-align: center;
+  font-family: 'Brush Script MT', cursive;
+  font-size: 48px;
+  color: black;
+  text-shadow: 2px 2px 6px pink;
+  margin-top: 20px;
+}
+</style>
+```
+
+<h1 class="titulo-personalizado">
+
+Aplicación interactiva
+
+</h1>
+
+```{r}
+selectInput(
+  "dist",
+  "Distribución:",
+  choices = c(
+    "Uniforme",
+    "Binomial",
+    "Poisson",
+    "Hipergeométrica",
+    "Exponencial"
+  )
+)
+
+conditionalPanel(
+  condition = "input.dist == 'Uniforme'",
+
+  numericInput("a", "Mínimo (a):", 0),
+  numericInput("b", "Máximo (b):", 1)
+)
+
+conditionalPanel(
+  condition = "input.dist == 'Binomial'",
+
+  numericInput("size", "Número de ensayos:", 10, min = 1),
+
+  sliderInput(
+    "p",
+    "Probabilidad de éxito:",
+    min = 0,
+    max = 1,
+    value = 0.3,
+    step = 0.01
+  )
+)
+
+conditionalPanel(
+  condition = "input.dist == 'Poisson'",
+
+  numericInput(
+    "lambda_pois",
+    "Lambda:",
+    4,
+    min = 0.1
+  )
+)
+
+conditionalPanel(
+  condition = "input.dist == 'Hipergeométrica'",
+
+  numericInput("Npop", "Tamaño población:", 1000),
+  numericInput("K", "Éxitos población:", 300),
+  numericInput("m", "Tamaño muestra:", 20)
+)
+
+conditionalPanel(
+  condition = "input.dist == 'Exponencial'",
+
+  numericInput(
+    "lambda_exp",
+    "Lambda:",
+    1.5,
+    min = 0.1
+  )
+)
+
+numericInput(
+  "n",
+  "Tamaño muestra TCL:",
+  30,
+  min = 1
+)
+
+numericInput(
+  "Nsim",
+  "Número simulaciones:",
+  10000,
+  min = 100
+)
+
+actionButton(
+  "simular",
+  "Graficar"
+)
+```
+
+```{r}
+plotOutput("plots", height = "800px")
+```
+
+```{r}
+#| context: server
+
+library(ggplot2)
+library(gridExtra)
+
+observeEvent(input$simular, {
+
+  output$plots <- renderPlot({
+
+    set.seed(123)
+
+    # =========================
+    # DISTRIBUCIÓN ORIGINAL
+    # =========================
+
+    original <- switch(
+
+      input$dist,
+
+      "Uniforme" = runif(
+        input$Nsim,
+        min = input$a,
+        max = input$b
+      ),
+
+      "Binomial" = rbinom(
+        input$Nsim,
+        size = input$size,
+        prob = input$p
+      ),
+
+      "Poisson" = rpois(
+        input$Nsim,
+        lambda = input$lambda_pois
+      ),
+
+      "Hipergeométrica" = rhyper(
+        nn = input$Nsim,
+        m = input$K,
+        n = input$Npop - input$K,
+        k = input$m
+      ),
+
+      "Exponencial" = rexp(
+        input$Nsim,
+        rate = input$lambda_exp
+      )
+
+    )
+
+    # =========================
+    # MEDIAS MUESTRALES
+    # =========================
+
+    medias <- switch(
+
+      input$dist,
+
+      "Uniforme" = replicate(
+        input$Nsim,
+        mean(
+          runif(
+            input$n,
+            min = input$a,
+            max = input$b
+          )
+        )
+      ),
+
+      "Binomial" = replicate(
+        input$Nsim,
+        mean(
+          rbinom(
+            input$n,
+            size = input$size,
+            prob = input$p
+          )
+        )
+      ),
+
+      "Poisson" = replicate(
+        input$Nsim,
+        mean(
+          rpois(
+            input$n,
+            lambda = input$lambda_pois
+          )
+        )
+      ),
+
+      "Hipergeométrica" = replicate(
+        input$Nsim,
+        mean(
+          rhyper(
+            nn = input$n,
+            m = input$K,
+            n = input$Npop - input$K,
+            k = input$m
+          )
+        )
+      ),
+
+      "Exponencial" = replicate(
+        input$Nsim,
+        mean(
+          rexp(
+            input$n,
+            rate = input$lambda_exp
+          )
+        )
+      )
+
+    )
+
+    # DATAFRAMES
+
+    df_original <- data.frame(valor = original)
+    df_medias <- data.frame(media = medias)
+
+    # =========================
+    # GRÁFICA ORIGINAL
+    # =========================
+
+    g1 <- ggplot(df_original, aes(x = valor)) +
+
+      geom_histogram(
+        aes(y = after_stat(density)),
+        bins = 30,
+        fill = "#5DA5DA",
+        color = "white",
+        alpha = 0.8
+      ) +
+
+      labs(
+        title = paste(
+          "Distribución Original -",
+          input$dist
+        ),
+        x = "Valores",
+        y = "Densidad"
+      ) +
+
+      theme_minimal(base_size = 14)
+
+    # =========================
+    # GRÁFICA TCL
+    # =========================
+
+    g2 <- ggplot(df_medias, aes(x = media)) +
+
+      geom_histogram(
+        aes(y = after_stat(density)),
+        bins = 30,
+        fill = "#9C76B3",
+        color = "white",
+        alpha = 0.8
+      ) +
+
+      stat_function(
+        fun = dnorm,
+        args = list(
+          mean = mean(df_medias$media),
+          sd = sd(df_medias$media)
+        ),
+        color = "black",
+        linewidth = 1.2,
+        linetype = "dashed"
+      ) +
+
+      labs(
+        title = "Distribución de Medias Muestrales",
+        subtitle = "Aplicación del Teorema Central del Límite",
+        x = "Media muestral",
+        y = "Densidad"
+      ) +
+
+      theme_minimal(base_size = 14)
+
+    # =========================
+    # MOSTRAR LAS DOS
+    # =========================
+
+    grid.arrange(g1, g2, ncol = 1)
+
+  })
+
+})
+```
+
+```{r echo=FALSE}
+cat("\n═════════════════════════════════════════════════════════════════════\n\n")
+```
+
+**Referencias**
+
+OpenAI. (2026). ChatGPT (versión GPT-5.5) \[Large language model\]. OpenAI. https://chat.openai.com
+
+https://dasaho26.quarto.pub/modelos-continuos-b169/#distribucion-normal
